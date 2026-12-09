@@ -3,164 +3,551 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trang chủ & Ôn thi</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Kho Tài Liệu & Ôn Thi</title>
   <style>
-    .tabs {
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-hover: #f8faff;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-hover: #1f2937;
+        --text: #f9fafb;
+        --text-muted: #9ca3af;
+        --border: #1f2937;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.15);
+        --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
       display: flex;
-      gap: 8px;
-      margin: 16px 0;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
     }
-    .tab-btn {
-      padding: 8px 16px;
-      border: 1px solid #ccc;
-      background: #f5f5f5;
-      cursor: pointer;
-      border-radius: 6px;
-      font-weight: 600;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    .tab-btn.active {
-      background: #1f6feb;
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
       color: #fff;
-      border-color: #1f6feb;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
     }
-    .tab-panel {
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Panels */
+    .panel {
       display: none;
-      padding: 12px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
     }
-    .tab-panel.active {
+
+    .panel.active {
       display: block;
     }
-    .file-list {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      gap: 10px;
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .file-item a {
-      display: inline-block;
+
+    /* Home Tab */
+    .hero-box {
+      padding: 12px 0;
+    }
+
+    .hero-box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-box p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Toolbar in Onthi Tab */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
       padding: 10px 14px;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 500;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
-    .file-item a:hover {
-      border-color: #1f6feb;
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .refresh-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .refresh-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .status-bar {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* File Cards Grid */
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      list-style: none;
+    }
+
+    .file-card a {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .file-card a:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .file-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .file-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      word-break: break-word;
+      margin-bottom: 4px;
+    }
+
+    .file-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .error-box {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      background: rgba(239, 68, 68, 0.08);
+      color: #dc2626;
+      font-size: 0.92rem;
     }
   </style>
 </head>
 <body>
-  <header>
-    <img src="logo.jpg" alt="Logo" height="40" />
-    <h1>Kho ôn thi</h1>
-  </header>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">ÔT</div>
+        <div class="brand-text">
+          <h1>Hệ Thống Ôn Thi</h1>
+          <p>Tổng hợp đề thi &amp; tài liệu luyện tập trực tuyến</p>
+        </div>
+      </div>
 
-  <main>
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="home" role="tab">Trang chủ</button>
-      <button class="tab-btn" data-tab="onthi" role="tab">Ôn thi</button>
-    </div>
+      <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
+        <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true">Trang chủ</button>
+        <button class="tab-btn" data-tab="onthi" role="tab" aria-selected="false">Ôn thi</button>
+      </nav>
+    </header>
 
-    <section id="tab-home" class="tab-panel active" role="tabpanel">
-      <p>Chọn tab <strong>Ôn thi</strong> để xem danh sách các đề / tài liệu ôn tập hiện có.</p>
-    </section>
+    <main>
+      <!-- Tab Trang chủ -->
+      <section id="panel-home" class="panel active" role="tabpanel">
+        <div class="hero-box">
+          <h2>Chào mừng bạn đến với trang ôn tập</h2>
+          <p>Toàn bộ các bài trắc nghiệm và tài liệu trong thư mục <code>onthi/</code> được cập nhật tự động tại tab Ôn thi.</p>
+          <button class="btn-primary" id="go-onthi-btn" type="button">
+            Mở danh sách bài ôn thi &rarr;
+          </button>
+        </div>
+      </section>
 
-    <section id="tab-onthi" class="tab-panel" role="tabpanel">
-      <h2>Danh sách file trong thư mục onthi</h2>
-      <div id="onthi-status">Đang tải danh sách file...</div>
-      <ul id="onthi-list" class="file-list"></ul>
-    </section>
-  </main>
+      <!-- Tab Ôn thi -->
+      <section id="panel-onthi" class="panel" role="tabpanel">
+        <div class="toolbar">
+          <input
+            type="search"
+            id="search-box"
+            class="search-input"
+            placeholder="Tìm tên môn hoặc tên file..."
+            aria-label="Tìm kiếm file ôn thi"
+          />
+          <button type="button" id="refresh-btn" class="refresh-btn" title="Tải lại danh sách mới nhất">
+            Làm mới
+          </button>
+        </div>
 
-  <!-- Các script hiện có của bạn (nếu cần) -->
-  <script src="anti.js"></script>
-  <script src="lock.js"></script>
-  <script src="music.js"></script>
+        <div id="status-bar" class="status-bar">Đang chuẩn bị tải dữ liệu...</div>
+        <ul id="file-grid" class="file-grid"></ul>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const GH_OWNER = "trongdang07";
-    const GH_REPO = "trongdang07.github.io";
-    const GH_FOLDER = "onthi";
-    const GH_BRANCH = "main";
+    (function () {
+      const CONFIG = {
+        owner: "trongdang07",
+        repo: "trongdang07.github.io",
+        folder: "onthi",
+        branch: "main",
+        cacheKey: "onthi_files_cache_v1",
+        // Đặt tên hiển thị đẹp cho các file (tùy chọn, thêm thoải mái khi có file mới)
+        labels: {
+          "Cnxh.html": "Chủ nghĩa xã hội khoa học",
+          "vlbd.html": "Vật lý bán dẫn"
+        }
+      };
 
-    // Xử lý chuyển tab
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
-    let loadedOnthi = false;
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const panels = {
+        home: document.getElementById("panel-home"),
+        onthi: document.getElementById("panel-onthi")
+      };
+      const statusBar = document.getElementById("status-bar");
+      const fileGrid = document.getElementById("file-grid");
+      const searchBox = document.getElementById("search-box");
+      const refreshBtn = document.getElementById("refresh-btn");
+      const goOnthiBtn = document.getElementById("go-onthi-btn");
 
-    function activateTab(tabName) {
-      tabButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      tabPanels.forEach((panel) => {
-        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
-      });
+      let allFiles = [];
+      let isLoaded = false;
 
-      if (tabName === "onthi" && !loadedOnthi) {
-        loadOnthiFiles();
+      function switchTab(tabName) {
+        if (!panels[tabName]) tabName = "home";
+
+        tabButtons.forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        Object.entries(panels).forEach(([key, el]) => {
+          el.classList.toggle("active", key === tabName);
+        });
+
+        if (tabName === "onthi" && !isLoaded) {
+          fetchFiles(false);
+        }
       }
-    }
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        history.replaceState(null, "", `#${target}`);
-        activateTab(target);
-      });
-    });
+      function formatDisplayName(fileName) {
+        if (CONFIG.labels[fileName]) return CONFIG.labels[fileName];
+        return fileName.replace(/\.[^/.]+$/, "");
+      }
 
-    // Tải danh sách file từ GitHub Contents API
-    async function loadOnthiFiles() {
-      const statusEl = document.getElementById("onthi-status");
-      const listEl = document.getElementById("onthi-list");
-      const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FOLDER}?ref=${GH_BRANCH}`;
+      function getExtension(fileName) {
+        const parts = fileName.split(".");
+        return parts.length > 1 ? parts.pop().toUpperCase() : "FILE";
+      }
 
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`Lỗi ${res.status}`);
-        const data = await res.json();
+      function renderFiles(keyword = "") {
+        const q = keyword.trim().toLowerCase();
+        const filtered = allFiles.filter((file) => {
+          const label = formatDisplayName(file.name).toLowerCase();
+          return file.name.toLowerCase().includes(q) || label.includes(q);
+        });
 
-        // Chỉ lấy file (bỏ thư mục con); nếu chỉ muốn file .html thì thêm && f.name.endsWith(".html")
-        const files = Array.isArray(data)
-          ? data.filter((item) => item.type === "file")
-          : [];
+        fileGrid.innerHTML = "";
 
-        listEl.innerHTML = "";
-
-        if (files.length === 0) {
-          statusEl.textContent = "Chưa có file nào trong thư mục onthi.";
-          loadedOnthi = true;
+        if (allFiles.length === 0) {
+          statusBar.textContent = "Chưa có file nào trong thư mục onthi.";
           return;
         }
 
-        statusEl.textContent = `Tìm thấy ${files.length} file:`;
-        files.forEach((file) => {
+        if (filtered.length === 0) {
+          statusBar.textContent = `Không tìm thấy file nào khớp với "${keyword}".`;
+          return;
+        }
+
+        statusBar.textContent = `Hiển thị ${filtered.length} / ${allFiles.length} tài liệu có sẵn`;
+
+        const fragment = document.createDocumentFragment();
+        filtered.forEach((file) => {
           const li = document.createElement("li");
-          li.className = "file-item";
+          li.className = "file-card";
 
-          const link = document.createElement("a");
-          link.href = `${GH_FOLDER}/${encodeURIComponent(file.name)}`;
-          link.textContent = file.name.replace(/\.html$/i, "");
-          link.title = file.name;
+          const a = document.createElement("a");
+          a.href = `./${CONFIG.folder}/${encodeURIComponent(file.name)}`;
 
-          li.appendChild(link);
-          listEl.appendChild(li);
+          const top = document.createElement("div");
+          top.className = "file-top";
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = getExtension(file.name);
+
+          const arrow = document.createElement("span");
+          arrow.style.color = "var(--text-muted)";
+          arrow.textContent = "↗";
+
+          top.appendChild(badge);
+          top.appendChild(arrow);
+
+          const title = document.createElement("div");
+          title.className = "file-title";
+          title.textContent = formatDisplayName(file.name);
+
+          const sub = document.createElement("div");
+          sub.className = "file-sub";
+          sub.textContent = `${CONFIG.folder}/${file.name}`;
+
+          a.appendChild(top);
+          a.appendChild(title);
+          a.appendChild(sub);
+          li.appendChild(a);
+          fragment.appendChild(li);
         });
 
-        loadedOnthi = true;
-      } catch (err) {
-        statusEl.textContent = `Không thể tải danh sách file (${err.message}).`;
+        fileGrid.appendChild(fragment);
       }
-    }
 
-    // Mở đúng tab nếu URL có hash #onthi
-    const initialHash = window.location.hash.replace("#", "");
-    if (initialHash === "onthi") {
-      activateTab("onthi");
-    }
+      async function fetchFiles(forceRefresh = false) {
+        statusBar.textContent = "Đang tải danh sách file từ GitHub...";
+        fileGrid.innerHTML = "";
+
+        if (!forceRefresh) {
+          try {
+            const cached = sessionStorage.getItem(CONFIG.cacheKey);
+            if (cached) {
+              allFiles = JSON.parse(cached);
+              isLoaded = true;
+              renderFiles(searchBox.value);
+              return;
+            }
+          } catch (_) {
+            // Bỏ qua nếu trình duyệt chặn sessionStorage
+          }
+        }
+
+        const apiUrl = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.folder}?ref=${CONFIG.branch}`;
+
+        try {
+          const response = await fetch(apiUrl, {
+            headers: { Accept: "application/vnd.github+json" }
+          });
+
+          if (!response.ok) {
+            if (response.status === 403) {
+              throw new Error("GitHub API tạm giới hạn lượt truy cập (403). Vui lòng thử lại sau ít phút.");
+            }
+            throw new Error(`Lỗi kết nối máy chủ (${response.status}).`);
+          }
+
+          const items = await response.json();
+          if (!Array.isArray(items)) {
+            throw new Error("Dữ liệu thư mục không hợp lệ.");
+          }
+
+          // Chỉ lấy file hợp lệ, bỏ qua file ẩn bắt đầu bằng dấu chấm
+          allFiles = items
+            .filter((item) => item.type === "file" && !item.name.startsWith("."))
+            .sort((a, b) => a.name.localeCompare(b.name, "vi"));
+
+          try {
+            sessionStorage.setItem(CONFIG.cacheKey, JSON.stringify(allFiles));
+          } catch (_) {}
+
+          isLoaded = true;
+          renderFiles(searchBox.value);
+        } catch (err) {
+          statusBar.textContent = "Tải danh sách thất bại.";
+          fileGrid.innerHTML = `<li class="error-box" style="grid-column: 1 / -1;">${err.message}</li>`;
+        }
+      }
+
+      // Sự kiện
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          history.replaceState(null, "", `#${target}`);
+          switchTab(target);
+        });
+      });
+
+      goOnthiBtn.addEventListener("click", () => {
+        history.replaceState(null, "", "#onthi");
+        switchTab("onthi");
+      });
+
+      searchBox.addEventListener("input", (e) => {
+        renderFiles(e.target.value);
+      });
+
+      refreshBtn.addEventListener("click", () => {
+        fetchFiles(true);
+      });
+
+      // Khởi tạo theo URL hash (#onthi hoặc mặc định #home)
+      const initialTab = window.location.hash.replace("#", "") || "home";
+      switchTab(initialTab);
+    })();
   </script>
 </body>
 </html>
