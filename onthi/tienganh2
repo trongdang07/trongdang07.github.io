@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Solo — Ôn Thi Tiếng Anh B1 (4 Kỹ Năng)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #0c1223;
+      color: #f0f5ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0c1223; color: #f0f5ff; min-height: 100vh; }
+
+    header {
+      background: linear-gradient(115deg, #19305c, #132b37);
+      padding: 26px 18px;
+      border-bottom: 1px solid #2b4263;
+    }
+    header > div, main { max-width: 1000px; margin: auto; }
+    .badge-top {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: #5ae0b9;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: clamp(24px, 5vw, 36px); margin: 4px 0 6px; font-weight: 800; }
+    h2 { margin: 0 0 14px; font-size: 20px; font-weight: 700; }
+    h3 { margin: 0 0 10px; font-size: 17px; font-weight: 700; }
+    .muted { color: #b0bdd9; }
+    .small { font-size: 13px; }
+
+    main { padding: 18px; }
+    .panel {
+      background: #17213a;
+      border: 1px solid #34496b;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 0 0 18px;
+    }
+
+    /* Stats */
+    .statrow { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat {
+      background: #243654;
+      border: 1px solid #34496b;
+      border-radius: 12px;
+      padding: 12px 18px;
+      min-width: 118px;
+      flex: 1 1 118px;
+    }
+    .stat strong { display: block; font-size: 24px; line-height: 1.2; }
+    .stat small { color: #b0bdd9; font-size: 12px; }
+    .stat.good strong { color: #5ae0b9; }
+    .stat.bad strong { color: #f08787; }
+
+    /* Section Grid (giống chọn chương) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .chapter {
+      background: #233251;
+      border: 1px solid #476080;
+      color: inherit;
+      padding: 16px 18px;
+      text-align: left;
+      border-radius: 13px;
+      cursor: pointer;
+      min-height: 108px;
+      transition: transform .12s ease, background .15s ease, border-color .15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .chapter:hover { background: #293c61; border-color: #6a8ab5; }
+    .chapter b { font-size: 16px; display: block; margin-bottom: 6px; color: #ffffff; }
+    .chapter p { margin: 6px 0 0; }
+    .chapter.active {
+      outline: 2px solid #5ae0b9;
+      border-color: #5ae0b9;
+      background: #1c3f4a;
+    }
+    .chapter-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(90, 224, 185, 0.14);
+      color: #5ae0b9;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    /* Toolbar & Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .btn, select, input[type="text"], textarea {
+      font: inherit;
+      border-radius: 10px;
+      padding: 11px 15px;
+    }
+    .btn {
+      border: 1px solid #4c6389;
+      background: #293e61;
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background .15s ease, transform .1s ease;
+    }
+    .btn:hover:not(:disabled) { background: #334d77; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn.primary { background: #51d4b0; border-color: #51d4b0; color: #0c2425; font-weight: 700; }
+    .btn.primary:hover:not(:disabled) { background: #64e3bf; }
+    .btn.accent { background: #3b4f8c; border-color: #637ec9; color: #eef3ff; }
+    .btn.warn-btn { background: #5b4528; border-color: #c79a4b; color: #ffe7b8; }
+    .btn.danger { background: #593442; border-color: #c46a7b; color: #ffd9df; }
+    .btn.sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+    .btn:disabled { opacity: .42; cursor: not-allowed; }
+
+    select, input[type="text"], textarea {
+      background: #21304d;
+      color: #fff;
+      border: 1px solid #4c6389;
+      max-width: 100%;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #5ae0b9;
+      box-shadow: 0 0 0 2px rgba(90, 224, 185, 0.2);
+    }
+    label.check-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #1e2c49;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #34496b;
+    }
+    input[type="checkbox"] { width: 17px; height: 17px; accent-color: #51d4b0; cursor: pointer; }
+
+    /* Solo Quiz Area */
+    .bar { background: #293a58; height: 8px; border-radius: 10px; overflow: hidden; margin: 14px 0; }
+    .fill { height: 100%; width: 0; background: #4cdbb2; transition: width .25s ease; }
+    .q {
+      font-size: 19px;
+      line-height: 1.65;
+      margin: 16px 0 20px;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+    .context-box {
+      background: #10192e;
+      border: 1px solid #385075;
+      border-left: 4px solid #5ae0b9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #d7e3fc;
+      white-space: pre-line;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .context-box.notice {
+      border-left-color: #ffce7b;
+      background: #18233c;
+    }
+    .context-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5ae0b9;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .opt {
+      width: 100%;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      text-align: left;
+      border: 1px solid #40567c;
+      background: #233251;
+      color: white;
+      padding: 14px 15px;
+      margin: 9px 0;
+      border-radius: 12px;
+      font-size: 15.5px;
+      cursor: pointer;
+      line-height: 1.55;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .opt:hover:not(:disabled) { background: #2c3f66; border-color: #6b88b8; }
+    .opt b {
+      background: #425a81;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .opt > span { min-width: 0; overflow-wrap: anywhere; }
+    .opt.correct { border-color: #50d7a5; background: #174f48; }
+    .opt.correct b { background: #27886d; }
+    .opt.wrong { border-color: #f08787; background: #593442; }
+    .opt.wrong b { background: #9b485b; }
+    .opt:disabled { cursor: default; }
+
+    .feedback {
+      border-radius: 12px;
+      background: #233650;
+      border: 1px solid #3c5478;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .feedback.ok { border-color: #50d7a5; background: #133c38; color: #c7f9e7; }
+    .feedback.err { border-color: #f08787; background: #442532; color: #ffd9df; }
+
+    .foot {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Flashcard */
+    .flash {
+      white-space: pre-wrap;
+      background: #223552;
+      border: 1px dashed #5ae0b9;
+      padding: 24px;
+      border-radius: 14px;
+      cursor: pointer;
+      line-height: 1.75;
+      font-size: 16px;
+      transition: background .15s ease;
+    }
+    .flash:hover { background: #283f61; }
+    .flash-ans {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #174f48;
+      border: 1px solid #50d7a5;
+      color: #d6fff0;
+      font-weight: 700;
+    }
+
+    /* Input answer for Rewrite / Listening Part 3 */
+    .fill-box {
+      background: #1e2d4a;
+      border: 1px solid #40567c;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      line-height: 2;
+      font-size: 16px;
+    }
+    .fill-input {
+      width: min(320px, 100%);
+      padding: 9px 13px;
+      margin: 4px 6px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #5ae0b9;
+      background: #111b31;
+      border: 1.5px solid #53719e;
+      border-radius: 9px;
+    }
+
+    /* Memorize Mode (Chỉ Q & Đáp án đúng) */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .mem-card {
+      background: #1d2b47;
+      border: 1px solid #395075;
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mem-card.done { border-color: #50d7a5; background: #16333c; }
+    .mem-q { font-size: 14.5px; line-height: 1.6; white-space: pre-line; color: #e8efff; }
+    .mem-a {
+      background: #143f3a;
+      border: 1px solid #3fa98a;
+      color: #b7f8df;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      transition: filter .18s ease;
+    }
+    .mem-a.blurred { filter: blur(6px); user-select: none; cursor: pointer; }
+
+    /* Studio (Email / Paragraph / Speaking) */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .sub-card {
+      background: #1e2d4a;
+      border: 1px solid #395075;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .timer-big {
+      font-size: 46px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #5ae0b9;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    /* Utilities */
+    .hide { display: none !important; }
+    .note { font-size: 13.5px; line-height: 1.65; color: #b0bdd9; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #273b5e;
+      color: #a9c6ff;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 22, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #17213a;
+      border: 1px solid #476080;
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    #toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #1f3354;
+      border: 1px solid #5ae0b9;
+      color: #f0f5ff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+      max-width: 340px;
+    }
+    .toast.warn { border-color: #ffce7b; color: #ffe7b8; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #10182b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #385075; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52709e; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div>
+      <div class="badge-top">⚡ ĐỀ CƯƠNG ÔN TẬP TIẾNG ANH B1 &amp; TA2</div>
+      <h1>Quiz Solo · Tổng Hợp 4 Kỹ Năng</h1>
+      <p class="muted" id="header-sub">Đọc hiểu · Viết lại câu &amp; TA2 · Nghe hiểu (Audio TTS) · Nói &amp; Xưởng viết · Offline</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. TIẾN ĐỘ ÔN TẬP ==================== -->
+    <section class="panel">
+      <h2>📊 Tiến độ ôn tập</h2>
+      <div class="statrow">
+        <div class="stat"><strong id="st-total">0</strong><small>Tổng câu hỏi</small></div>
+        <div class="stat"><strong id="st-seen">0</strong><small>Đã học</small></div>
+        <div class="stat good"><strong id="st-right">0</strong><small>Lượt đúng</small></div>
+        <div class="stat bad"><strong id="st-wrong">0</strong><small>Lượt sai</small></div>
+        <div class="stat good"><strong id="st-mem">0</strong><small>Đã đánh dấu thuộc</small></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CHỌN PHẦN ÔN TẬP ==================== -->
+    <section class="panel">
+      <h2>📚 Ôn theo từng phần</h2>
+      <div id="sections-grid" class="grid"></div>
+      <p id="selection-text" class="muted small" style="margin-top:12px"></p>
+
+      <div class="toolbar">
+        <label class="small muted">Số câu
+          <select id="limit-select">
+            <option value="0">Toàn bộ</option>
+            <option value="10">10 câu</option>
+            <option value="20">20 câu</option>
+            <option value="50">50 câu</option>
+          </select>
+        </label>
+        <label class="check-lbl"><input id="chk-mix" type="checkbox" checked /> Đảo thứ tự câu</label>
+        <label class="check-lbl"><input id="chk-mix-opts" type="checkbox" checked /> Đảo đáp án</label>
+        <label class="small muted">Tốc độ đọc Nghe
+          <select id="tts-rate">
+            <option value="0.85">0.85x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="toolbar">
+        <button id="btn-start" class="btn primary">▶ Bắt đầu ôn phần này</button>
+        <button id="btn-retry" class="btn">🔁 Ôn câu sai</button>
+        <button id="btn-flash" class="btn">🗂 Flashcard</button>
+        <button id="btn-new" class="btn">🌱 Câu chưa học</button>
+        <button id="btn-memorize" class="btn accent">🧠 Học thuộc (Chỉ Q &amp; Đáp án)</button>
+        <button id="btn-studio" class="btn warn-btn">✍️ Xưởng Viết &amp; 🗣️ Đề Nói</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. QUIZ SOLO / FLASHCARD ==================== -->
+    <section id="game-panel" class="panel hide">
+      <div class="foot">
+        <b id="g-position">Câu 1/10</b>
+        <span id="g-mode" class="muted small"></span>
+      </div>
+      <div class="bar"><div id="g-fill" class="fill"></div></div>
+      <div class="foot" style="margin-bottom:6px">
+        <span id="g-meta" class="pill"></span>
+        <div id="g-audio-tools" class="hide" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="g-play-audio" class="btn sm primary">▶ Nghe Audio</button>
+          <button id="g-stop-audio" class="btn sm danger">⏹ Dừng</button>
+          <button id="g-toggle-script" class="btn sm">📄 Hiện/Ẩn Script</button>
+        </div>
+      </div>
+
+      <div id="g-context-wrap" class="hide"></div>
+      <div id="g-question" class="q"></div>
+      <div id="g-choices"></div>
+      <div id="g-feedback" class="feedback hide"></div>
+
+      <div class="foot" style="margin-top:16px">
+        <button id="btn-prev" class="btn">← Trước</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="btn-mark-mem" class="btn sm">☐ Đánh dấu thuộc</button>
+          <button id="btn-next" class="btn primary" disabled>Câu tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HOÀN THÀNH LƯỢT HỌC ==================== -->
+    <section id="done-panel" class="panel hide">
+      <h2>🎉 Hoàn thành lượt học!</h2>
+      <p id="done-result" class="muted" style="font-size:16px;line-height:1.6"></p>
+      <div class="toolbar">
+        <button id="btn-again" class="btn primary">▶ Ôn lại phần này</button>
+        <button id="btn-done-wrong" class="btn">🔁 Ôn ngay các câu sai</button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CHẾ ĐỘ HỌC THUỘC NHANH (CHỈ Q & ĐÁP ÁN ĐÚNG) ==================== -->
+    <section id="memorize-panel" class="panel hide">
+      <div class="foot">
+        <div>
+          <h2 style="margin-bottom:4px">🧠 Học thuộc nhanh — Chỉ Câu hỏi &amp; Đáp án đúng</h2>
+          <p class="muted small" style="margin:0">Lọc bỏ hoàn toàn đáp án nhiễu để ghi nhớ nhanh nhất.</p>
+        </div>
+        <button onclick="closeSpecialPanels()" class="btn sm">✕ Đóng</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="mem-search" type="text" placeholder="🔍 Tìm nhanh theo từ khóa..." style="flex:1;min-width:220px" />
+        <button id="mem-shuffle-btn" class="btn sm accent">🔀 Đảo thứ tự</button>
+        <button id="mem-hide-btn" class="btn sm warn-btn">🙈 Ẩn đáp án để tự nhẩm</button>
+        <button id="mem-only-unmem-btn" class="btn sm">📌 Chỉ hiện chưa thuộc</button>
+      </div>
+
+      <div id="mem-summary" class="muted small"></div>
+      <div id="mem-list" class="mem-grid"></div>
+    </section>
+
+    <!-- ==================== 6. XƯỞNG VIẾT EMAIL/ĐOẠN VĂN & LUYỆN NÓI ==================== -->
+    <section id="studio-panel" class="panel hide">
+      <div class="foot" style="margin-bottom:14px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="studio-tab-write" class="btn primary" onclick="switchStudioTab('write')">✍️ Xưởng viết Email &amp; Đoạn văn</button>
+          <button id="studio-tab-speak" class="btn" onclick="switchStudioTab('speak')">🗣️ Luyện Nói B1 (10 đề + Bấm giờ)</button>
+        </div>
+        <button onclick="closeSpecialPanels()" class="btn sm">✕ Đóng</button>
+      </div>
+      <div id="studio-body"></div>
+    </section>
+
+    <!-- ==================== 7. QUẢN LÝ TIẾN ĐỘ & THÔNG TIN ==================== -->
+    <section class="panel">
+      <h2>ℹ️ Về nội dung và tiến độ</h2>
+      <p class="note">
+        Ngân hàng câu hỏi được tổng hợp chuẩn từ 5 bộ đề cương B1 &amp; TA2 (Đọc hiểu Part 1–5, 50 câu Viết lại câu Practice Test 01–10, 44 câu Đề cương TA2, 15 câu Trắc nghiệm ngữ pháp TA2, Nghe hiểu Đề 01 &amp; 06 tích hợp giọng đọc tiếng Anh trình duyệt, 10 đề Email, 10 đề Đoạn văn và 10 đề Nói). Tiến độ được lưu tự động trên thiết bị này.
+      </p>
+      <div class="toolbar">
+        <button id="btn-export" class="btn">⬇ Xuất tiến độ (JSON)</button>
+        <button id="btn-reset" class="btn danger">🗑 Xóa tiến độ</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL XÁC NHẬN XÓA TIẾN ĐỘ ==================== -->
+  <div id="reset-modal" class="modal-backdrop hide">
+    <div class="modal-box">
+      <h3>⚠️ Xóa toàn bộ tiến độ?</h3>
+      <p class="note" style="margin:8px 0 18px">
+        Toàn bộ lịch sử đã học, lượt đúng/sai và danh sách câu đã đánh dấu thuộc trên thiết bị này sẽ bị xóa sạch.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button onclick="closeResetModal()" class="btn sm">Hủy</button>
+        <button onclick="confirmReset()" class="btn sm danger">Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-wrap"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. NGÂN HÀNG DỮ LIỆU ĐẦY ĐỦ (TỪ 5 FILE ĐỀ CƯƠNG B1 & TA2)
+     *************************************************************************/
+    const PASSAGES = {
+      r2_1: `BEACHES (A - E)\nA. Silver Sands: Sea temperature slightly higher than other coastal areas, gentle waves perfect for children. Play leaders offer games for younger ones, surfing & sailing for all levels including beginners. Excellent snack bar.\n\nB. Minton Strand: Safe swimming and sailing even for beginners. Teenagers' beach club offers cycle rides, volleyball and beach chess — great for getting to know each other!\n\nC. Holly Bay: Café serves delicious meals & sandwiches. Calm water to swim across (around 2 km), very deep — only for strong swimmers. Sand artists & horses for hire.\n\nD. South Beach: Safe swimming, funfair nearby, beautiful gardens with tables and chairs to eat your own food. Leave your car by the gardens and you'll be on the beach almost immediately.\n\nE. Bar Mouth Beach: Displays of animals & birds skillfully made from sand (you can learn too). Perfect for lying in the sun or exploring beach paths on foot for an hour or two.`,
+      r2_2: `FILM STUDIOS (A - E)\nA. Grand Studios: Realistic sets from New York streets to historical sites of Rome. Bus ride to outside film locations with a staff member to answer your questions.\n\nB. West Ways: Book tickets in advance through the website to avoid queues. Popular for top 1940s movies filmed here. Great selection of items from movies on sale as souvenirs.\n\nC. Waverley Studios: Huge studios displaying scenery and stages where stars acted. Check the website to see what's inside. Not shown around in groups — spend as much time as you want!\n\nD. Movie World: Famous movies from last century, costumes and original sets. Useful digital guide you can buy to find your way quickly.\n\nE. Film Park: Amazing collection of old cars once used in films (still work!) — have a trip in one! Collection of original clothes stars wore. Free photos of visitors as they leave.`,
+      r3_1: `Amazing facts about teenager's brain\nTeenagers sleep a lot. They need about 9-10 hours' sleep a night, while adults need 6-8 hours. But they are not staying in bed because they are lazy. It's because melatonin increases later at night and decreases later in the morning.\n\nTeenage boys have lots of little accidents. This is because they are growing so quickly (3cm in 3 months) and the brain doesn't know how to control the growing body.\n\nTeenagers do dangerous things because their brains are changing. The front part plans things, but in a teenager's brain there are few connections between different parts, so teenagers don't plan before they do something. The 'pleasure centre' is very large when you're a teenager — that's why music sounds so great at 15.\n\nTeenagers have lots of emotions because the limbic system (which creates memories and emotions) grows when you're a teenager.\n\nTeenagers worry about people's opinions because when their brains grow, they develop new skills to understand others' viewpoints.\n\nWhen you become an adult, you need less sleep, your body stops growing, the pleasure centre becomes smaller, and life becomes easier — and maybe a little more boring!`,
+      r3_2: `Computer games as tools for play and social interaction\nMost children enjoy playing computer games. However, parents often worry that if their children play computer games they will interact less with friends. Many people see this as a greater problem with boys than with girls because boys enjoy non-stop high-speed action games which often have violent elements.\n\nHowever, computer games should be compared with other games like table tennis — people play because it is a fun way to spend time together.\n\nChildren sometimes play computer games on their own to pass the time when they are bored, just like watching TV or reading. Very few children would rather play alone than spend time with friends.\n\nTypically, children play in a group consisting of different ages. Young children can play very complicated games originally designed for older children because they consider it important to be part of the group.\n\nThe phenomenon of 'the group around the computer' also occurs with other media (online videos, cinema, TV series), integrating into children's social interaction.`,
+      r4_1: `Health: 1970s and TODAY\n• Food & drink: In the 1970s, people didn't worry so much about food and ate a lot more red meat. Sales of white bread in the UK dropped by 75%; British people now prefer wholemeal bread, though they still love chips!\n• Healthcare: People didn't live as long as today. Advances in drugs (statins) and technology (MRI machines) help doctors understand problems better. One area that has become worse is food allergies (possibly due to lack of Vitamin D).\n• Exercise: People began regular exercise in the 1970s, though there weren't many fitness centres then. Now over 10 million British people go to a gym, yet in daily life they are less active because more people own a car and walk less.\n• Technology: Improved healthcare, but sitting long periods at computers causes neck, shoulder and back problems if not sitting properly, and blue light causes lack of sleep and stress. Yet people can also follow online fitness workouts and use health apps/trackers.`,
+      r4_2: `Living to change (Kieran)\nAbout two years ago, I was unhappy with my life. I was healthy even though I didn't exercise. I earned a good salary, but spent it immediately — eating in restaurants every day and buying new clothes all the time. I worried a lot about money, so I decided to make a change.\nFirst, I stopped buying new clothes and wore things I already owned. After that, I got a roommate (Tim). Then I started cooking at home by watching online videos. The food was healthier so I lost weight. When clothes didn't fit, I used a website to buy used clothes and sell my old clothes.\nIn the end, I spent my savings on a cookery course to study to be a chef. Now I make money cooking in restaurants!`,
+      r4_5: `We get great pleasure from reading\nThe more advanced a man is, the greater delight he will find in reading. Ordinary people may think philosophy or science are difficult and not read for pleasure, but this is not true — a mathematician finds the same pleasure in mathematics as a schoolboy in an adventure story.\nFirst in popularity is novel-reading. Novels give us an opportunity of escaping into a new world very much like our world and yet different from it. Next in order of popularity are travel books, biographies and memoirs — these tell us tales of places we have not seen and great men, and have the added value that they are true, giving us immense pleasure and knowledge.`,
+      r5_1: `The 11-year-old artist\nDaniel Johnson is (1) ___ 11-year-old artist. Recently, one of his paintings was sold for £30,000. The painting shows a winter snow scene near his home in Scotland, (2) ___ the young artist has lived all his life. Daniel has been an artist (3) ___ he first started painting scenes of nature on a family holiday (4) ___ the age of 5. His abilities were quickly recognised and experts agreed the boy had something (5) ___.\nA local artist gave Daniel lessons and he got a lot of (6) ___ from the media. When his paintings go on (7) ___, they are bought for very large (8) ___ of money. Daniel's parents know they need to (9) ___ sure that he has a normal (10) ___.`,
+      r5_2: `Michelle Obama\nMichelle La Vaughn Robinson was born (1) ___ 1964 in Chicago, USA. She has an older brother Craig and the family (2) ___ in a one-bedroom apartment. They didn't (3) ___ have a lot of money. (4) ___, the children learned two things: first, do your best in school, and the (5) ___ was that it's more important to work hard than to (6) ___ a lot of money.\nMichelle worked hard and got a (7) ___ at Princeton University. She worked in a Chicago company, (8) ___ she met Barack Obama. They (9) ___ married in 1992. She has become one of the most (10) ___ women in the world.`,
+      r5_5: `Studio Ghibli\nStudio Ghibli is one of the most (1) ___ animation studios in the world. Between 1985 and 2014, it (2) ___ over 20 animated films. Most of the films were (3) ___ by Hayao Miyazaki and Isao Takahata. Ghibli is famous (4) ___ using traditional animation methods. Most (5) ___ animation is done using computers. However, at Ghibli, every frame is drawn (6) ___ hand. There are thousands of frames in a (7) ___! First, a script is (8) ___ to create a storyboard. Speaking parts are recorded as (9) ___ as music. Finally, all the pieces are put (10) ___ by the director.`,
+      l1_p3: `The subject of this week's one-minute inspiration is New Zealand basketball player Steven Adams. Steven's mother is from the South Pacific Island of Tonga and his father was English. Steven has 17 brothers and sisters, and he's the youngest. Steven's childhood was happy, but that happiness ended suddenly when his father died. Steven was 13 years old. Steven started missing school. He spent his days on the streets of Rotorua and he began to get friendly with young men in a local gang. Steven's older brother, Warren, decided to take action. He found a place for Steven in a basketball academy where the coach organized a sports scholarship for him at a private school. In the beginning, Steven found it very hard to stick to these rules. He worked hard and graduated from high school. In 2012 he got an offer from Pittsburgh Panthers. The next year he turned professional and joined Oklahoma City Thunder. He is now a top NBA player and gets paid more than 20 million dollars a year.`,
+      l6_p3: `Host: Welcome back everyone. Hi Kelly, what is your sport? Kelly: Football, especially women's football. I used to play at university, friendly games. I've been a really big fan since 2019 when I saw Sam Kerr play for Australia in the World Cup. Host: I remember the match against Jamaica when Kerr scored four goals in a row. Kelly: She's a really skillful, exciting player to watch. Her personality too — she helps younger players and is a really nice, modest person. In interviews she always talks about how much her parents helped her or her teammates. Host: She actually started playing football when she was 12, and international football at 15. Competition question: what sport did her mother play? Kelly: Oh, basketball! Host: You got it right!`
+    };
+
+    const SECTIONS = [
+      { id: 'r_p12', tag: 'READING B1', title: 'Đọc Part 1 & 2', desc: 'Biển báo, tin nhắn & Ghép đoạn văn (20 câu)' },
+      { id: 'r_p3',  tag: 'READING B1', title: 'Đọc Part 3 (T/F)', desc: 'Đọc bài khóa chọn True / False (20 câu)' },
+      { id: 'r_p4',  tag: 'READING B1', title: 'Đọc Part 4 (A-D)', desc: 'Đọc hiểu chi tiết & ý chính (15 câu)' },
+      { id: 'r_p5',  tag: 'READING B1', title: 'Đọc Part 5 (Cloze)', desc: 'Điền từ vào đoạn văn (30 câu)' },
+      { id: 'w_rw',  tag: 'WRITING B1', title: 'Viết lại câu B1', desc: 'Đủ 50 câu Practice Test 01–10' },
+      { id: 'ta2_rw',tag: 'ĐỀ CƯƠNG TA2', title: 'Viết lại câu TA2', desc: 'Đủ 44 câu đề cương Writing Part 1' },
+      { id: 'ta2_g', tag: 'NGỮ PHÁP TA2', title: 'Trắc nghiệm TA2', desc: '15 câu trọng tâm Ngữ pháp TA2' },
+      { id: 'l_p2',  tag: 'LISTENING B1', title: 'Nghe Part 2 (A-C)', desc: 'Đề 01 & 06 (12 hội thoại có Audio TTS)' },
+      { id: 'l_p3',  tag: 'LISTENING B1', title: 'Nghe Part 3 (Điền từ)', desc: 'Steven Adams & Sam Kerr (24 ô trống)' }
+    ];
+
+    // Helper to build uniform BANK array
+    // type: 'mcq' | 'tf' | 'fill'
+    const BANK = [
+      // ================= READING PART 1 (10 câu) =================
+      { id:'r1_1', sec:'r_p12', num:'Đề 01 - Q1', type:'mcq', contextType:'notice', contextTitle:'📱 Tin nhắn (Mum → Anton)',
+        context:"Anton,\nWhen you see your sister at the basketball match later, can you make sure she remembers that Dad's coming to fetch her instead of me? I've tried ringing, but her phone's off.\nThanks, Mum",
+        q:'What does the text say?',
+        opts:['Anton has to check his sister knows about the arrangements for getting home.','Anton should remind his sister to switch her phone back on.','Anton needs to ask his sister if she is taking part in a sports event later.'],
+        ans:0, exp:'"make sure she remembers that Dad\'s coming to fetch her" = check she knows about arrangements for getting home.' },
+      { id:'r1_2', sec:'r_p12', num:'Đề 01 - Q2', type:'mcq', contextType:'notice', contextTitle:'🎬 Poster Phim',
+        context:'"From the famous novel by Ben Whitham: a film about a bear\'s adventures. Fun for all the family!"',
+        q:'This film is...',
+        opts:['About a family of wild animals.','Not suitable for people under a certain age.','Based on a popular fiction book.'],
+        ans:2, exp:'"From the famous novel" = Based on a popular fiction book.' },
+      { id:'r1_3', sec:'r_p12', num:'Đề 01 - Q3', type:'mcq', contextType:'notice', contextTitle:'📧 Email (Mrs Hoskins → All students)',
+        context:'Before the end of term, please return all books you have borrowed from the library, or see someone at the desk if you want to have them for the summer holiday.',
+        q:'What does the email say?',
+        opts:['You must take back all the library books you have got before the summer holiday.','If there are library books you want, borrow them before the end of term.','To keep any library books for holiday reading, ask staff at the desk.'],
+        ans:2, exp:'"see someone at the desk if you want to have them for the summer holiday" = ask staff at the desk to keep books for holiday reading.' },
+      { id:'r1_4', sec:'r_p12', num:'Đề 01 - Q4', type:'mcq', contextType:'notice', contextTitle:'📱 Tin nhắn (Nicola → Tina)',
+        context:"Tina,\nWhen you come round tonight, can you bring that earring you found outside school the other day? I think I know who it belongs to, so I'll return it.\nThanks, Nicola",
+        q:'What does Nicola mean?',
+        opts:['Nicola is telling Tina to return something she was lent recently.','Nicola is hoping she can give a lost item back to its owner.','Nicola is asking for help to find a lost earring belonging to her.'],
+        ans:1, exp:'"I think I know who it belongs to, so I\'ll return it" = hoping to give a lost item back to its owner.' },
+      { id:'r1_5', sec:'r_p12', num:'Đề 01 - Q5', type:'mcq', contextType:'notice', contextTitle:'🚲 Biển báo — BIKES FOR HIRE',
+        context:"Adult cycles always available\nChildren's cycles – book in advance\n8 a.m. - 9 p.m. | Only €20 per day",
+        q:'What does the notice say?',
+        opts:["Families may not find suitable bikes for everyone unless they've reserved them.",'You can always find a range of bikes for hire here.',"Bikes are available for customers' use in the evening."],
+        ans:0, exp:"Children's cycles phải đặt trước (book in advance) → gia đình cần đặt trước mới chắc có xe cho tất cả." },
+      { id:'r1_6', sec:'r_p12', num:'Đề 02 - Q1', type:'mcq', contextType:'notice', contextTitle:'❄️ Thông báo thời tiết',
+        context:'HEAVY SNOW EXPECTED OVERNIGHT\nTRAIN AND BUS DELAYS POSSIBLE\nCHECK WEBSITES REGULARLY - SOME SCHOOLS AND OFFICES MAY BE CLOSED TOMORROW',
+        q:'What does the announcement say?',
+        opts:['The bad weather will make a lot of public transport late tomorrow.','Snow that is falling will cause a number of problems tomorrow.','Students should watch for announcements in case they are unable to attend classes tomorrow.'],
+        ans:2, exp:'"CHECK WEBSITES REGULARLY - SOME SCHOOLS... MAY BE CLOSED" khớp với C.' },
+      { id:'r1_7', sec:'r_p12', num:'Đề 02 - Q2', type:'mcq', contextType:'notice', contextTitle:'📚 Thông báo — Book Exchange',
+        context:"Have you got books you've already read? Bring them to our Book Exchange on Friday - other students might enjoy them!\nMrs Jones",
+        q:'What is Mrs. Jones asking students to do?',
+        opts:['Share books they no longer want with their schoolmates.','Find out from other students which books they have enjoyed.','Bring in a good book to talk about on Friday.'],
+        ans:0, exp:'Mang sách đã đọc rồi tới Book Exchange để bạn khác đọc = chia sẻ sách.' },
+      { id:'r1_8', sec:'r_p12', num:'Đề 02 - Q3', type:'mcq', contextType:'notice', contextTitle:'📱 Tin nhắn (Sophie → Billy)',
+        context:"Billy,\nHave you got Joanna's number? I'm supposed to meet her at the cinema in 10 minutes, but Dad's driving me into town and we're in a huge traffic jam!\nThanks! Sophie",
+        q:'Why is Sophie texting Billy?',
+        opts:['Sophie wants Billy to contact Joanna and warn her about traffic problems in town.','Sophie needs to let Joanna know that she is probably going to be late.',"Sophie's not sure when she's supposed to meet Joanna to see a film."],
+        ans:1, exp:'Sophie xin số của Joanna vì bị tắc đường và sắp muộn hẹn 10 phút nữa.' },
+      { id:'r1_9', sec:'r_p12', num:'Đề 02 - Q4', type:'mcq', contextType:'notice', contextTitle:'📧 Email (Coach → Rugby club)',
+        context:"Just wanted to thank players in Saturday's match, and people who supported them. Remember, the other side were league winners, so all wasn't bad - but next time let's beat them!",
+        q:'What is the coach doing?',
+        opts:['Congratulating the team on their most recent win.','Letting the team\'s fans know the positive effect of their support.','Encouraging the team to play even better in a future match.'],
+        ans:2, exp:'"all wasn\'t bad - but next time let\'s beat them!" → khích lệ đội chơi tốt hơn ở trận tới.' },
+      { id:'r1_10', sec:'r_p12', num:'Đề 02 - Q5', type:'mcq', contextType:'notice', contextTitle:'☕ Café Menu',
+        context:"See below for our regular dishes - or for today's 'specials' go inside to see the board by the counter!",
+        q:'What does the menu say?',
+        opts:["We have more food available, apart from what's written on the menu.",'To decide what to eat, you must go and look at the board inside.','Speak to someone at the counter when you want to order your food.'],
+        ans:0, exp:'Ngoài món thường trên menu còn có món đặc biệt ghi trên bảng bên trong.' },
+
+      // ================= READING PART 2 (10 câu: Đề 01 Beaches & Đề 02 Film Studios) =================
+      { id:'r2_1_1', sec:'r_p12', num:'Part 2 • Đề 01 - Q1', type:'mcq', passageKey:'r2_1',
+        q:"Neil and his family want a beach that's close to a car park and offers several other activities apart from spending time in the sea. They'd also like a picnic area near the beach.",
+        opts:['A. Silver Sands','B. Minton Strand','C. Holly Bay','D. South Beach','E. Bar Mouth Beach'],
+        ans:3, exp:'South Beach (D): leave car by gardens (gần bãi đỗ), funfair (hoạt động khác), tables & chairs to eat own food (picnic).' },
+      { id:'r2_1_2', sec:'r_p12', num:'Part 2 • Đề 01 - Q2', type:'mcq', passageKey:'r2_1',
+        q:'Jack and Henry can swim well, so they would like opportunities for distance swimming with their dad. Their mum wants to go riding on the beach, and also buy snacks for everyone there.',
+        opts:['A. Silver Sands','B. Minton Strand','C. Holly Bay','D. South Beach','E. Bar Mouth Beach'],
+        ans:2, exp:'Holly Bay (C): swim across 2 km (strong swimmers), horses for hire, café serves meals & sandwiches.' },
+      { id:'r2_1_3', sec:'r_p12', num:'Part 2 • Đề 01 - Q3', type:'mcq', passageKey:'r2_1',
+        q:'Salma and Katia want to go somewhere they can try watersports for the first time. Their mum wants a beach with warm water, and organized activities suitable for their small sister.',
+        opts:['A. Silver Sands','B. Minton Strand','C. Holly Bay','D. South Beach','E. Bar Mouth Beach'],
+        ans:0, exp:'Silver Sands (A): sea temperature slightly higher (nước ấm), surfing & sailing for beginners, play leaders for younger ones.' },
+      { id:'r2_1_4', sec:'r_p12', num:'Part 2 • Đề 01 - Q4', type:'mcq', passageKey:'r2_1',
+        q:'Anna and her family would like to do some sunbathing, but also have a long walk along the coast. Anna also wants to try doing some sand sculptures.',
+        opts:['A. Silver Sands','B. Minton Strand','C. Holly Bay','D. South Beach','E. Bar Mouth Beach'],
+        ans:4, exp:'Bar Mouth Beach (E): lying in the sun, explore beach paths on foot, displays made from sand which you can learn.' },
+      { id:'r2_1_5', sec:'r_p12', num:'Part 2 • Đề 01 - Q5', type:'mcq', passageKey:'r2_1',
+        q:"Sylvie's family wants a beach suitable for Sylvie's small sister to go swimming, as she's only just learned. Sylvie wants somewhere with various organised games and activities, where she can meet other people her age.",
+        opts:['A. Silver Sands','B. Minton Strand','C. Holly Bay','D. South Beach','E. Bar Mouth Beach'],
+        ans:1, exp:"Minton Strand (B): safe swimming for beginners, teenagers' beach club for getting to know each other." },
+
+      { id:'r2_2_1', sec:'r_p12', num:'Part 2 • Đề 02 - Q1', type:'mcq', passageKey:'r2_2',
+        q:'Tom wants to look around the studio at his own speed, and visit the actual sets where films were made. His mum wants to see online what the studio is like before she buys tickets.',
+        opts:['A. Grand Studios','B. West Ways','C. Waverley Studios','D. Movie World','E. Film Park'],
+        ans:2, exp:'Waverley Studios (C): not shown around in groups (tự do tốc độ), scenery & stages, check website.' },
+      { id:'r2_2_2', sec:'r_p12', num:'Part 2 • Đề 02 - Q2', type:'mcq', passageKey:'r2_2',
+        q:"Ingrid is interested in seeing costumes that famous actors have worn, and she'd also like to ride on a vehicle that originally appeared in a film. Ingrid's mum wants a souvenir to remember their trip.",
+        opts:['A. Grand Studios','B. West Ways','C. Waverley Studios','D. Movie World','E. Film Park'],
+        ans:4, exp:'Film Park (E): original clothes, trip in old cars used in films, free photos as souvenir.' },
+      { id:'r2_2_3', sec:'r_p12', num:'Part 2 • Đề 02 - Q3', type:'mcq', passageKey:'r2_2',
+        q:'Roberto wants to visit a studio where famous films were made many years ago, and buy something that appeared in one of the films. His dad wants to book online before they go.',
+        opts:['A. Grand Studios','B. West Ways','C. Waverley Studios','D. Movie World','E. Film Park'],
+        ans:1, exp:'West Ways (B): top movies from the 40s, items from movies on sale, tickets through website.' },
+      { id:'r2_2_4', sec:'r_p12', num:'Part 2 • Đề 02 - Q4', type:'mcq', passageKey:'r2_2',
+        q:"Simone likes science fiction films, and prefers looking at digital displays about how special effects are achieved to reading information. Simone's dad wants to get a digital guide.",
+        opts:['A. Grand Studios','B. West Ways','C. Waverley Studios','D. Movie World','E. Film Park'],
+        ans:3, exp:'Movie World (D): useful digital guide you can buy here.' },
+      { id:'r2_2_5', sec:'r_p12', num:'Part 2 • Đề 02 - Q5', type:'mcq', passageKey:'r2_2',
+        q:"Ben is interested in how scenes from famous cities are created in studios. He'd also like to visit film locations outside the studios, accompanied by a guide who can answer his questions.",
+        opts:['A. Grand Studios','B. West Ways','C. Waverley Studios','D. Movie World','E. Film Park'],
+        ans:0, exp:'Grand Studios (A): streets of New York & Rome, bus ride to surrounding locations with staff member.' },
+
+      // ================= READING PART 3 (20 câu T/F) =================
+      { id:'r3_1_1', sec:'r_p3', num:"Part 3 • Đề 01 (Teenager's brain) - Q1", type:'tf', passageKey:'r3_1', q:'Teenagers sleep a lot because they are lazy.', opts:['True (T)','False (F)'], ans:1, exp:'False — Bài nêu rõ: "they are not staying in bed because they are lazy".' },
+      { id:'r3_1_2', sec:'r_p3', num:"Part 3 • Đề 01 - Q2", type:'tf', passageKey:'r3_1', q:'Teenagers have lots of accidents because their brains are growing.', opts:['True (T)','False (F)'], ans:1, exp:'False — Do cơ thể phát triển nhanh nên não chưa kiểm soát kịp, không phải do não đang lớn.' },
+      { id:'r3_1_3', sec:'r_p3', num:"Part 3 • Đề 01 - Q3", type:'tf', passageKey:'r3_1', q:"Teenagers do dangerous things because they can't plan.", opts:['True (T)','False (F)'], ans:0, exp:'True — "teenagers don\'t plan before they do something".' },
+      { id:'r3_1_4', sec:'r_p3', num:"Part 3 • Đề 01 - Q4", type:'tf', passageKey:'r3_1', q:'Teenagers have lots of emotions because they have more memories.', opts:['True (T)','False (F)'], ans:1, exp:'False — Do hệ limbic phát triển, không phải vì có nhiều ký ức hơn.' },
+      { id:'r3_1_5', sec:'r_p3', num:"Part 3 • Đề 01 - Q5", type:'tf', passageKey:'r3_1', q:"The brain's pleasure centre makes teenagers enjoy music more than other age groups.", opts:['True (T)','False (F)'], ans:0, exp:'True — Pleasure centre rất lớn ở tuổi teen, nên âm nhạc nghe cực kỳ tuyệt ở tuổi 15.' },
+      { id:'r3_1_6', sec:'r_p3', num:"Part 3 • Đề 01 - Q6", type:'tf', passageKey:'r3_1', q:"Teenagers worry about their friends' opinions because their friends have new skills.", opts:['True (T)','False (F)'], ans:1, exp:'False — Do chính bản thân các bạn tuổi teen phát triển kỹ năng nhìn nhận từ góc nhìn người khác.' },
+      { id:'r3_1_7', sec:'r_p3', num:"Part 3 • Đề 01 - Q7", type:'tf', passageKey:'r3_1', q:"Teenagers' brains change when they become adults.", opts:['True (T)','False (F)'], ans:0, exp:'True — Khi trưởng thành, pleasure centre nhỏ lại và phần trước não kết nối chặt hơn.' },
+      { id:'r3_1_8', sec:'r_p3', num:"Part 3 • Đề 01 - Q8", type:'tf', passageKey:'r3_1', q:'Adults need to sleep as much as teenagers.', opts:['True (T)','False (F)'], ans:1, exp:'False — Teenagers cần 9–10 tiếng, người lớn chỉ cần 6–8 tiếng.' },
+      { id:'r3_1_9', sec:'r_p3', num:"Part 3 • Đề 01 - Q9", type:'tf', passageKey:'r3_1', q:"There are some connections between different parts of the brain in a teenager's brain.", opts:['True (T)','False (F)'], ans:0, exp:'True — Bài nói "there are few connections" (có ít, tức là vẫn có một số kết nối).' },
+      { id:'r3_1_10', sec:'r_p3', num:"Part 3 • Đề 01 - Q10", type:'tf', passageKey:'r3_1', q:"When you're an adult, life always becomes easier.", opts:['True (T)','False (F)'], ans:1, exp:'False — Đáp án đề cương là F (cẩn thận từ tuyệt đối "always").' },
+
+      { id:'r3_2_1', sec:'r_p3', num:'Part 3 • Đề 02 (Computer games) - Q1', type:'tf', passageKey:'r3_2', q:'Most children are into playing computer games.', opts:['True (T)','False (F)'], ans:0, exp:'True — "Most children enjoy playing computer games".' },
+      { id:'r3_2_2', sec:'r_p3', num:'Part 3 • Đề 02 - Q2', type:'tf', passageKey:'r3_2', q:'Parents often worry that if their children play computer games they will interact with their friends.', opts:['True (T)','False (F)'], ans:1, exp:'False — Cha mẹ lo con sẽ tương tác ÍT ĐI (interact less).' },
+      { id:'r3_2_3', sec:'r_p3', num:'Part 3 • Đề 02 - Q3', type:'tf', passageKey:'r3_2', q:'Many people see playing games as a greater problem with girls than with boys.', opts:['True (T)','False (F)'], ans:1, exp:'False — Ngược lại: vấn đề lớn hơn với con trai (with boys than with girls).' },
+      { id:'r3_2_4', sec:'r_p3', num:'Part 3 • Đề 02 - Q4', type:'tf', passageKey:'r3_2', q:'Children sometimes play computer games to pass the time when they are bored.', opts:['True (T)','False (F)'], ans:0, exp:'True — Khớp trực tiếp với đoạn 2.' },
+      { id:'r3_2_5', sec:'r_p3', num:'Part 3 • Đề 02 - Q5', type:'tf', passageKey:'r3_2', q:"Some parents don't like boys' computer games because they're often violent.", opts:['True (T)','False (F)'], ans:0, exp:'True — Người lớn nhận thấy yếu tố bạo lực trong game hành động của bé trai.' },
+      { id:'r3_2_6', sec:'r_p3', num:'Part 3 • Đề 02 - Q6', type:'tf', passageKey:'r3_2', q:'Most people play table tennis to have a good time together.', opts:['True (T)','False (F)'], ans:0, exp:'True — "People play because it is a fun way to spend time together".' },
+      { id:'r3_2_7', sec:'r_p3', num:'Part 3 • Đề 02 - Q7', type:'tf', passageKey:'r3_2', q:'Children of different ages rarely play computer games together.', opts:['True (T)','False (F)'], ans:1, exp:'False — Trẻ em thường chơi theo nhóm nhiều độ tuổi khác nhau.' },
+      { id:'r3_2_8', sec:'r_p3', num:'Part 3 • Đề 02 - Q8', type:'tf', passageKey:'r3_2', q:'Most children prefer to play computer games alone.', opts:['True (T)','False (F)'], ans:1, exp:'False — Rất ít trẻ thích chơi một mình hơn là chơi cùng bạn bè.' },
+      { id:'r3_2_9', sec:'r_p3', num:'Part 3 • Đề 02 - Q9', type:'tf', passageKey:'r3_2', q:'Younger children usually find complicated computer games interesting and fun.', opts:['True (T)','False (F)'], ans:0, exp:'True — Trẻ nhỏ muốn hòa nhập nhóm nên thích chơi các game phức tạp hơn tuổi.' },
+      { id:'r3_2_10', sec:'r_p3', num:'Part 3 • Đề 02 - Q10', type:'tf', passageKey:'r3_2', q:'Computer games are like other kinds of media because they give children opportunities for being together.', opts:['True (T)','False (F)'], ans:0, exp:'True — Khớp đoạn cuối về các phương tiện truyền thông tạo cơ hội giao lưu.' },
+
+      // ================= READING PART 4 (15 câu A-D) =================
+      { id:'r4_1_1', sec:'r_p4', num:'Part 4 • Test 1 (Health 1970s) - Q1', type:'mcq', passageKey:'r4_1', q:'Which of the following statements is FALSE?',
+        opts:["In the 1970s, people didn't worry so much about the food they ate.","In the 1970s, people didn't live as long as they do today.",'In the 1970s, people spent more time at the gym.',"In the 1970s, people didn't spend time in front of computers."],
+        ans:2, exp:'C sai vì thập niên 1970 chưa có nhiều phòng gym; ngày nay mới có hơn 10 triệu người Anh tập gym.' },
+      { id:'r4_1_2', sec:'r_p4', num:'Part 4 • Test 1 - Q2', type:'mcq', passageKey:'r4_1', q:'What is a change in eating habits in the UK?',
+        opts:["They don't eat chips as much as in the 1970s.","They don't eat wholemeal bread as much as in the 1970s.","They don't eat red meat as much as in the 1970s.",'In general, they eat unhealthy food as much as in the 1970s.'],
+        ans:2, exp:'Trước kia ăn nhiều thịt đỏ hơn; nay người dân đã giảm ăn thịt đỏ.' },
+      { id:'r4_1_3', sec:'r_p4', num:'Part 4 • Test 1 - Q3', type:'mcq', passageKey:'r4_1', q:"What hasn't been improved to help people to live longer?",
+        opts:['Drugs','Medical technology in hospitals.',"Doctors' understanding of health problems.",'Food allergies'],
+        ans:3, exp:'Bài ghi rõ: "One area that has become worse is allergies".' },
+      { id:'r4_1_4', sec:'r_p4', num:'Part 4 • Test 1 - Q4', type:'mcq', passageKey:'r4_1', q:'Which of the following statements is FALSE?',
+        opts:['Nowadays there are more fitness centres than in the 1970s.','Nowadays people are less active because they drive instead of walking.','We shouldn\'t sit in front of a TV for a long period of time because we can get health problems.','Nowadays the developments of technology only leave negative effects on people\'s health.'],
+        ans:3, exp:'D sai vì công nghệ cũng có tác động tích cực (cải thiện y tế, app tập thể dục).' },
+      { id:'r4_1_5', sec:'r_p4', num:'Part 4 • Test 1 - Q5', type:'mcq', passageKey:'r4_1', q:'In what ways can computer be bad for our health?',
+        opts:["People can have problems with their neck, shoulders and back if they don't sit properly for a long period of time.",'People can follow fitness workouts online.',"People can't do enough exercise without apps from computer.",'People suffer from stress because they are allergic to noise from computers.'],
+        ans:0, exp:'Ngồi sai tư thế lâu trước máy tính gây đau cổ, vai và lưng.' },
+
+      { id:'r4_2_1', sec:'r_p4', num:'Part 4 • Test 2 (Living to change) - Q1', type:'mcq', passageKey:'r4_2', q:'What big change did Kieran want to make in his life?',
+        opts:['He wanted to lose weight.','He wanted to be better with his cash.','He wanted a new career.','He wanted to eat a healthier diet.'],
+        ans:1, exp:'"I worried a lot about money, so I decided to make a change."' },
+      { id:'r4_2_2', sec:'r_p4', num:'Part 4 • Test 2 - Q2', type:'mcq', passageKey:'r4_2', q:'Which sentence about Kieran is TRUE before he made the big change?',
+        opts:['He was overweight.','He ate at home a lot.','He was bad at cooking.',"He didn't like living alone."],
+        ans:2, exp:'"At first, I was a terrible cook, and the food was awful."' },
+      { id:'r4_2_3', sec:'r_p4', num:'Part 4 • Test 2 - Q3', type:'mcq', passageKey:'r4_2', q:"Which of the following DIDN'T Kieran use to save money on clothes?",
+        opts:['He only bought clothes in the sales.',"He bought clothes that used to be someone else's.",'People bought some of his old clothes.','He wore things he already owned.'],
+        ans:0, exp:'Bài không nhắc đến việc mua đồ giảm giá (in the sales).' },
+      { id:'r4_2_4', sec:'r_p4', num:'Part 4 • Test 2 - Q4', type:'mcq', passageKey:'r4_2', q:"Choose the correct order about Kieran's decisions.",
+        opts:['eating at home → not getting new things to wear → education → second-hand clothing → roommate','not getting new things to wear → finding someone to live with → eating at home → buying second-hand clothing → spending money on education','buying second-hand clothing → roommate → eating at home → not getting new clothes → education','education → eating at home → not getting new clothes → second-hand clothing → roommate'],
+        ans:1, exp:'Trình tự trong bài: ngừng mua quần áo mới → tìm bạn cùng phòng → nấu ăn ở nhà → mua đồ cũ → học nấu ăn.' },
+      { id:'r4_2_5', sec:'r_p4', num:'Part 4 • Test 2 - Q5', type:'mcq', passageKey:'r4_2', q:'What is Kieran doing now?',
+        opts:['Spending money eating in restaurants.','Working as a chef in restaurants.','Selling clothes full-time.','Teaching cooking videos online.'],
+        ans:1, exp:'"I spend it making money by cooking in restaurants!"' },
+
+      { id:'r4_5_1', sec:'r_p4', num:'Part 4 • Test 5 (Pleasure from reading) - Q1', type:'mcq', passageKey:'r4_5', q:'What does the passage mainly discuss?',
+        opts:['Different types of books','Different kinds of reading','Reading as an exercise for the brain','Reading as a pleasurable activity'],
+        ans:3, exp:'Tiêu đề và toàn bài nhấn mạnh niềm vui từ việc đọc sách.' },
+      { id:'r4_5_2', sec:'r_p4', num:'Part 4 • Test 5 - Q2', type:'mcq', passageKey:'r4_5', q:'According to paragraph 1, which of the following is NOT true?',
+        opts:['Ordinary people may think that philosophy and science are difficult.','Reading about mathematics is mentally entertaining for a mathematician.','Philosophers and scientists do not read for pleasure.','A more advanced person takes greater pleasure in reading.'],
+        ans:2, exp:'Đoạn 1 bác bỏ ý kiến đó: "But this is not true".' },
+      { id:'r4_5_3', sec:'r_p4', num:'Part 4 • Test 5 - Q3', type:'mcq', passageKey:'r4_5', q:'The word "it" in paragraph 2 ("different from it") refers to...',
+        opts:['a new life','our world','an opportunity','a thrill of pleasure'],
+        ans:1, exp:'"...very much like our world and yet different from it" → our world.' },
+      { id:'r4_5_4', sec:'r_p4', num:'Part 4 • Test 5 - Q4', type:'mcq', passageKey:'r4_5', q:'The word "immense" in paragraph 3 is closest in meaning to...',
+        opts:['great','limited','personal','controlled'],
+        ans:0, exp:'immense = to lớn, bao la = great.' },
+      { id:'r4_5_5', sec:'r_p4', num:'Part 4 • Test 5 - Q5', type:'mcq', passageKey:'r4_5', q:'According to the passage, travel books, biographies and memoirs...',
+        opts:['are wonderful novels','tell stories of well-known places','are less popular than novels','are more valuable than novels'],
+        ans:2, exp:'Tiểu thuyết đứng thứ nhất (First in order of popularity), sách du lịch/tiểu sử đứng thứ hai (Next).' },
+
+      // ================= READING PART 5 (30 câu Cloze: Test 1, 2, 5) =================
+      ...([
+        ['r5_1_1','Test 1 - Ô (1)','r5_1',['a','an','the','no article'],1,'an + 11-year-old (âm nguyên âm /ɪ/).'],
+        ['r5_1_2','Test 1 - Ô (2)','r5_1',['which','where','that','to whom'],1,'where thay cho nơi chốn (in Scotland).'],
+        ['r5_1_3','Test 1 - Ô (3)','r5_1',['when','during','since','while'],2,'Hiện tại hoàn thành + since + mốc quá khứ.'],
+        ['r5_1_4','Test 1 - Ô (4)','r5_1',['at','in','to','of'],0,'Cụm cố định: at the age of 5.'],
+        ['r5_1_5','Test 1 - Ô (5)','r5_1',['speciality','special','specialize','specially'],1,'something + tính từ (something special).'],
+        ['r5_1_6','Test 1 - Ô (6)','r5_1',['aim','purpose','attention','challenge'],2,'get a lot of attention from the media.'],
+        ['r5_1_7','Test 1 - Ô (7)','r5_1',['sell','bought','sale','purchase'],2,'go on sale (được bày bán).'],
+        ['r5_1_8','Test 1 - Ô (8)','r5_1',['amounts','lots','plenty','much'],0,'large amounts of money.'],
+        ['r5_1_9','Test 1 - Ô (9)','r5_1',['assert','claim','make','be'],2,'make sure (đảm bảo).'],
+        ['r5_1_10','Test 1 - Ô (10)','r5_1',['childhood','childish','childlike','children'],0,'a normal childhood (tuổi thơ bình thường).'],
+
+        ['r5_2_1','Test 2 (Michelle Obama) - Ô (1)','r5_2',['in','on','since','at'],0,'in + năm (in 1964).'],
+        ['r5_2_2','Test 2 - Ô (2)','r5_2',['existed','had','lived','slept'],2,'lived in a one-bedroom apartment.'],
+        ['r5_2_3','Test 2 - Ô (3)','r5_2',['wanted to','managed to','exactly','use to'],3,"didn't use to + V."],
+        ['r5_2_4','Test 2 - Ô (4)','r5_2',['However','Moreover','Furthermore','So that'],0,'However (Tuy nhiên) nối ý tương phản.'],
+        ['r5_2_5','Test 2 - Ô (5)','r5_2',['besides','second','next to','then'],1,'the first ... and the second ...'],
+        ['r5_2_6','Test 2 - Ô (6)','r5_2',['keep','try','afford','earn'],3,'earn a lot of money (kiếm tiền).'],
+        ['r5_2_7','Test 2 - Ô (7)','r5_2',['placement','placing','place','position'],2,'get a place at university.'],
+        ['r5_2_8','Test 2 - Ô (8)','r5_2',['which','where','that','when'],1,'where chỉ nơi chốn (tại công ty ở Chicago).'],
+        ['r5_2_9','Test 2 - Ô (9)','r5_2',['got','engaged','is','decided'],0,'got married (kết hôn).'],
+        ['r5_2_10','Test 2 - Ô (10)','r5_2',['fame','famous','infamous','famously'],1,'one of the most famous women.'],
+
+        ['r5_5_1','Test 5 (Studio Ghibli) - Ô (1)','r5_5',['well-known','intelligent','careful','ambitious'],0,'one of the most well-known studios.'],
+        ['r5_5_2','Test 5 - Ô (2)','r5_5',['production','produce','productivity','produced'],3,'Quá khứ đơn (1985–2014): produced.'],
+        ['r5_5_3','Test 5 - Ô (3)','r5_5',['made','shown','directed','created'],2,'directed by (được đạo diễn bởi).'],
+        ['r5_5_4','Test 5 - Ô (4)','r5_5',['for','of','into','about'],0,'famous for (nổi tiếng về).'],
+        ['r5_5_5','Test 5 - Ô (5)','r5_5',['fashionable','old','new','modern'],3,'Most modern animation.'],
+        ['r5_5_6','Test 5 - Ô (6)','r5_5',['from','with','by','in'],2,'drawn by hand (vẽ bằng tay).'],
+        ['r5_5_7','Test 5 - Ô (7)','r5_5',['document','film','scenery','sound'],1,'thousands of frames in a film.'],
+        ['r5_5_8','Test 5 - Ô (8)','r5_5',['writer','writing','written','wrote'],2,'Bị động: is written.'],
+        ['r5_5_9','Test 5 - Ô (9)','r5_5',['possible','good','fast','well'],3,'as well as (cũng như).'],
+        ['r5_5_10','Test 5 - Ô (10)','r5_5',['the same','column','together','aside'],2,'put together (ghép lại với nhau).']
+      ]).map(([id, num, pk, opts, ans, exp]) => ({
+        id, sec:'r_p5', num:`Part 5 • ${num}`, type:'mcq', passageKey:pk,
+        q:`Chọn từ đúng điền vào chỗ trống (${num.match(/\((\d+)\)/)[1]}) trong bài đọc phía trên:`,
+        opts, ans, exp
+      })),
+
+      // ================= WRITING REWRITE B1 (Đủ 50 câu Practice Test 01–10) =================
+      ...([
+        ['w1','Test 01 - Q1','For a healthier life, eating well is more important than anything else.','The','thing for a healthy life is eating well.',['most important']],
+        ['w2','Test 01 - Q2','My grandfather was a keen runner, but he stopped when he hurt his back.','My grandfather','run a lot, but he stopped when he hurt his back.',['used to']],
+        ['w3','Test 01 - Q3',"Terry's diet was worse ten years ago.","Terry's diet",'now than it was ten years ago.',['is better']],
+        ['w4','Test 01 - Q4','In the 1970s, people thought less about what they ate.',"In the 1970s, people didn't",'to think so much about what they ate.',['use']],
+        ['w5','Test 01 - Q5',"I've never had such an easy job.",'This is',"job I've ever had.",['the easiest']],
+        ['w6','Test 02 - Q1','Were gyms popular in the 1980s?','Did many people','to the gym in the 1980s?',['use to go']],
+        ['w7','Test 02 - Q2',"I'm 1.80 metres tall now, and my older brother is 1.81 metres.","I'm almost",'my older brother now.',['as tall as']],
+        ['w8','Test 02 - Q3',"Aunt Sarah didn't live in New York before but she does now.",'Aunt Sarah','to live in New York.',["didn't use",'did not use']],
+        ['w9','Test 02 - Q4','JK Rowling wrote seven books about Harry Potter.','The seven Harry Potter books','JK Rowling.',['were written by']],
+        ['w10','Test 02 - Q5',"Someone stole the museum's most famous painting in 1981.","The museum's most famous painting",'in 1981.',['was stolen']],
+        ['w11','Test 03 - Q1',"Michelangelo didn't paint the Mona Lisa.",'The Mona Lisa','by Michelangelo.',["wasn't painted",'was not painted']],
+        ['w12','Test 03 - Q2','Someone broke a window during the night.','A window','during the night.',['was broken']],
+        ['w13','Test 03 - Q3','When did James become a professional writer?','How','James been a professional writer?',['long has']],
+        ['w14','Test 03 - Q4',"Nigel's love of music started when he was a young child.",'Nigel','since he was a young child.',['has loved music','has liked music','has enjoyed music']],
+        ['w15','Test 03 - Q5','They released their first album in 1995.','Their first album','in 1995.',['was released']],
+        ['w16','Test 04 - Q1','Peter became a professional musician in 2018.',"Peter's been a professional musician",'2018.',['since']],
+        ['w17','Test 04 - Q2',"I'm meeting my teacher in the library at ten o'clock.","I've arranged","my teacher in the library at ten o'clock.",['to meet','a meeting with','an appointment with']],
+        ['w18','Test 04 - Q3',"Louise doesn't want to live at home when she's at university.",'Louise wants to avoid',"when she's at university.",['living at home']],
+        ['w19','Test 04 - Q4','I must revise for my exams, or I might fail them.','If I','for my exams, I might fail them.',["don't revise",'do not revise']],
+        ['w20','Test 04 - Q5',"Sarah's trying to save enough money to go travelling before she starts university.",'If Sarah has enough money, she','travelling before she starts university.',['will go','can go']],
+        ['w21','Test 05 - Q1',"Darren wants to get good marks, or he'll be unhappy.",'Darren','happy if he gets bad marks.',["won't be",'will not be']],
+        ['w22','Test 05 - Q2','Jill says the library is the best place to study.','Jill recommends','in the library.',['studying']],
+        ['w23','Test 05 - Q3',"Greta's mother said to her: 'If you study law, you'll enjoy it!'","Greta's mother says that if","law, she'll enjoy it.",['she studies']],
+        ['w24','Test 05 - Q4',"Clara didn't work hard last year and now she's sorry.",'Clara regrets','hard last year.',['not studying','not working']],
+        ['w25','Test 05 - Q5','There was no fresh fruit for breakfast at the hotel.',"The hotel didn't offer",'fresh fruit for breakfast.',['any']],
+        ['w26','Test 06 - Q1','I only go to the cinema to see good films.',"I wouldn't go to the cinema if there",'a good film on.',["wasn't",'was not',"weren't",'were not']],
+        ['w27','Test 06 - Q2',"I don't think I would steal paper from work because I would feel bad.",'If','paper from work, I would feel bad.',['I stole']],
+        ['w28','Test 06 - Q3',"When there aren't many shop assistants, managers should serve customers.",'When there are only','shop assistants, managers should serve customers.',['a few']],
+        ['w29','Test 06 - Q4',"This dessert is really sugary and I don't like it.",'There is','sugar in this dessert.',['too much']],
+        ['w30','Test 06 - Q5',"It wouldn't be right to complain in a restaurant unless the service was bad.",'I','in a restaurant if the service was good.',["wouldn't complain",'would not complain']],
+        ['w31','Test 07 - Q1',"The house is very expensive, so I can't buy it.",'If the house','so expensive, I could buy it.',['were not',"weren't","wasn't",'was not']],
+        ['w32','Test 07 - Q2','People sometimes drive faster than they should and it is a dangerous thing to do.',"People shouldn't drive",'fast because it is a dangerous thing to do.',['too']],
+        ['w33','Test 07 - Q3','No other job in the world is as exciting as being a scientist.','Being a scientist is','exciting job in the world.',['the most']],
+        ['w34','Test 07 - Q4',"I enjoy working outside on my laptop when it's sunny.",'I am',"in working outside on my laptop when it's sunny.",['interested']],
+        ['w35','Test 07 - Q5','By 2008, all the classrooms at my school had computers.','By 2008, there','a computer in each classroom at my school.',['was']],
+        ['w36','Test 08 - Q1',"He invited some people to his party, but they couldn't come.",'Some of the people',"invited to his party couldn't come.",['who were','that were']],
+        ['w37','Test 08 - Q2','Yesterday we had dinner in a restaurant. It is near the city centre.','The restaurant','we had dinner yesterday is near the city centre.',['where']],
+        ['w38','Test 08 - Q3',"'I watched the football match two days ago.', said my brother.",'My brother told me that','the football match two days before.',['he had watched',"he'd watched"]],
+        ['w39','Test 08 - Q4','My husband went to work before I got home.','When I got home, my husband had already','work.',['gone to']],
+        ['w40','Test 08 - Q5',"My brother hadn't remembered to invite his friends, so none of them came to the party.","None of my brother's friends came to his party because he",'to send invitations to them.',['had forgotten']],
+        ['w41','Test 09 - Q1','Mum said she could help me with the shopping.',"'I","with the shopping,' said my mum.",['can help you']],
+        ['w42','Test 09 - Q2',"My grandparents said they weren't going because it was raining.","'We","going because it is raining,' said my grandparents.",['are not',"aren't"]],
+        ['w43','Test 09 - Q3',"I asked my cousin Poppy if she'd look after my dog.","'Poppy,","look after my dog?' I asked.",['can you','will you']],
+        ['w44','Test 09 - Q4','Noah was pleased to hear he was the winner of the animal photography competition.','Noah was pleased to hear that','the animal photography competition.',['he had won']],
+        ['w45','Test 09 - Q5',"It was Rosie's first visit to a zoo, so she was very excited.",'Rosie','a zoo before, so she was very excited.',['had not gone to',"hadn't gone to",'had not visited',"hadn't visited",'had not been to',"hadn't been to"]],
+        ['w46','Test 10 - Q1','Harper Lee wrote To Kill a Mockingbird in 1957.','To Kill a Mockingbird','Harper Lee in 1957.',['was written by']],
+        ['w47','Test 10 - Q2','It took us more than 3 hours to discover the inner Hanoi.','We spent more than 3 hours','the inner Hanoi.',['discovering']],
+        ['w48','Test 10 - Q3','The pupils said to their teacher "Please give us better marks".','The pupils asked their teacher','better marks.',['to give them']],
+        ['w49','Test 10 - Q4','"You can\'t go out until you finish your homework."',"He told us that we couldn't go out until",'our homework.',['we finished','we had finished']],
+        ['w50','Test 10 - Q5','Mary said "I cannot go to the cinema with you, John".','Mary said to John that she','to the cinema with him.',["couldn't go",'could not go']]
+      ]).map(([id, num, orig, before, after, answers]) => ({
+        id, sec:'w_rw', num:`Viết lại câu • ${num}`, type:'fill',
+        q:`${orig}`, before, after, answers,
+        exp:`Đáp án chuẩn (tối đa 3 từ): ${answers.join(' / ')}`
+      })),
+
+      // ================= ĐỀ CƯƠNG TA2 REWRITE (Đủ 44 câu) =================
+      ...([
+        ['t2_1','No one in this group is younger than Mary.','Mary is','in this group.',['the youngest']],
+        ['t2_2','No one in my group is more intelligent than Mary.','Mary is','in my group.',['the most intelligent']],
+        ['t2_3','The salary of a secretary is not as high as that of a professor.','The salary of a secretary is','that of a professor.',['lower than']],
+        ['t2_4',"This is the most beautiful girl I've ever met.",'I','such a beautiful girl before.',["have never met","haven't met"]],
+        ['t2_5','The last time I bought clothes was in my trip to Hanoi.','I','any clothes since my trip to Hanoi.',["haven't bought",'have not bought']],
+        ['t2_6','This is the first time I have had to wait this long for a bus.','I','to wait this long for a bus before.',['have never had',"haven't had"]],
+        ['t2_7','This is the first time she has driven a car.','She','a car before.',['has never driven',"hasn't driven"]],
+        ['t2_8',"This is the best food I've ever eaten in this country.","I've",'better food in this country before.',['never eaten']],
+        ['t2_9','When did you first know him?','How long','him?',['have you known']],
+        ['t2_10','People used to eat red meat in the past.','People were familiar with','red meat in the past.',['eating']],
+        ['t2_11','They often went to school by bike when they were young.','They used','to school by bike when they were young.',['to go']],
+        ['t2_12','It took me a long time to be accustomed to living in the country.','It took me a long time to get','in the country.',['used to living']],
+        ['t2_13','I advised you to put your money in the bank.',"You'd",'your money in the bank.',['better put']],
+        ['t2_14','"I advise you to take a holiday", the doctor continued.','"You\'d','a holiday", the doctor said to him.',['better take']],
+        ['t2_15','"You should take a rest" He said.','He','take a rest.',['advised me to','said I should']],
+        ['t2_16','"If I were you, I wouldn\'t do that" He said.','He advised me','that.',['not to do']],
+        ['t2_17','Someone stole my bike yesterday.','My bike','yesterday.',['was stolen']],
+        ['t2_18','Somebody calls me everyday.','I','everyday.',['am called']],
+        ['t2_19','They built this ancient house in 1820.','This ancient house','in 1820.',['was built']],
+        ['t2_20','Harper Lee wrote To Kill a Mockingbird in 1957.','To Kill a Mockingbird','Harper Lee in 1957.',['was written by']],
+        ['t2_21','Despite the noise, we continued to study our lessons.','Although','we continued to study our lessons.',['it was noisy']],
+        ['t2_22','In spite of the heavy rain, we go to school on time.','Although','we go to school on time.',['it rains heavily','the rain is heavy']],
+        ['t2_23',"You can't visit the United States unless you get a visa.",'If you get a visa,','the United States.',['you can visit']],
+        ['t2_24',"Don't leave the lights on all night, you will waste electricity.",'If','the lights on all night, you will waste electricity.',['you leave']],
+        ['t2_25',"I won't help you if you don't try your best.",'Unless',"your best, I won't help you.",['you try']],
+        ['t2_26','It takes me about an hour to watch TV every day.','I spend an hour','TV every day.',['watching']],
+        ['t2_27','Ba enjoys telling jokes.','Ba is interested','jokes.',['in telling']],
+        ['t2_28','It took us more than 3 hours to discover the inner Hanoi.','We spent more than 3 hours','the inner Hanoi.',['discovering']],
+        ['t2_29','"Why don\'t we go out for a walk?"','My father suggested we','out for a walk.',['go','should go']],
+        ['t2_30',"Don't stop him doing what he wants.",'Let','what he wants.',['him do']],
+        ['t2_31','Sally finally managed to get a job.','Sally finally succeeded','a job.',['in getting']],
+        ['t2_32','You should take the train instead of the bus.','If',"I'd take the train instead of the bus.",['I were you']],
+        ['t2_33',"It's my opinion that you should take more exercise.",'If I were you, I','more exercise.',['would take']],
+        ['t2_34',"He didn't hurry, so he missed the train.",'If',"he wouldn't have missed the train.",['he had hurried']],
+        ['t2_35','Peter is too young to take part in the club.','Peter','to take part in the club.',["isn't old enough",'is not old enough']],
+        ['t2_36',"Mary isn't old enough to get married.",'Mary is','to get married.',['too young']],
+        ['t2_37','Yuri is too fat to wear that dress.',"Yuri isn't",'to wear that dress.',['thin enough']],
+        ['t2_38','We visited a patient. His eyesight had been restored by the surgeon.','We visited a patient','eyesight had been restored by the surgeon.',['whose']],
+        ['t2_39','He is the doctor. He cured me.','He is the doctor','cured me.',['who','that']],
+        ['t2_40','The boy will receive some money to continue his study. His parents died in a traffic accident.','The boy','parents died in a traffic accident will receive some money.',['whose']],
+        ['t2_41',"Because it rains, I can't go out tonight.",'Because of',"I can't go out tonight.",['the rain','raining']],
+        ['t2_42','Because of his bad behavior, he must be punished.','Because','he must be punished.',['he behaved badly']],
+        ['t2_43','You got up late, so you missed the train.',"You wouldn't have missed the train if",'up earlier.',['you had gotten','you had got']],
+        ['t2_44','John said "I have finished studying my lesson".','John said','finished studying his lesson.',['he had']]
+      ]).map(([id, orig, before, after, answers], idx) => ({
+        id, sec:'ta2_rw', num:`TA2 Rewrite • Câu ${idx + 1}`, type:'fill',
+        q: orig, before, after, answers,
+        exp:`Đáp án chuẩn: ${answers.join(' / ')}`
+      })),
+
+      // ================= TRẮC NGHIỆM NGỮ PHÁP TA2 (15 câu) =================
+      { id:'ta2_g1', sec:'ta2_g', num:'TA2 Grammar • Câu 1', type:'mcq', q:'No one in my group is more intelligent than Mary. → Mary is ______ in my group.', opts:['the more intelligent','the most intelligent','most intelligent','as intelligent'], ans:1, exp:'So sánh nhất với tính từ dài: the most + adj.' },
+      { id:'ta2_g2', sec:'ta2_g', num:'TA2 Grammar • Câu 2', type:'mcq', q:'The last time I bought clothes was in my trip to Hanoi. → I ______ any clothes since my trip to Hanoi.', opts:["didn't buy","haven't bought",'not bought',"hadn't bought"], ans:1, exp:'Có "since + mốc quá khứ" dùng thì Hiện tại hoàn thành.' },
+      { id:'ta2_g3', sec:'ta2_g', num:'TA2 Grammar • Câu 3', type:'mcq', q:'It took me a long time to be accustomed to living in the country. → It took me a long time to get ______ in the country.', opts:['use to live','used to live','used to living','using to live'], ans:2, exp:'get used to + V-ing: quen với việc gì.' },
+      { id:'ta2_g4', sec:'ta2_g', num:'TA2 Grammar • Câu 4', type:'mcq', q:'"I advise you to take a holiday", the doctor continued. → "You\'d ______ a holiday", the doctor said.', opts:['better to take','better taking','better take','rather took'], ans:2, exp:"had better ('d better) + V nguyên thể." },
+      { id:'ta2_g5', sec:'ta2_g', num:'TA2 Grammar • Câu 5', type:'mcq', q:'Someone stole my bike yesterday. → My bike ______ yesterday.', opts:['is stolen','was stolen','stolen','has stolen'], ans:1, exp:'Bị động quá khứ đơn: was/were + P2.' },
+      { id:'ta2_g6', sec:'ta2_g', num:'TA2 Grammar • Câu 6', type:'mcq', q:'______ the noise, we continued to study our lessons.', opts:['Although','Even though','Despite','Because'], ans:2, exp:'Despite + Danh từ/cụm danh từ (the noise).' },
+      { id:'ta2_g7', sec:'ta2_g', num:'TA2 Grammar • Câu 7', type:'mcq', q:"I won't help you if you don't try your best. → Unless ______, I won't help you.", opts:["you don't try your best",'you try your best','you tried your best','trying your best'], ans:1, exp:'Unless = If ... not, nên sau Unless dùng khẳng định.' },
+      { id:'ta2_g8', sec:'ta2_g', num:'TA2 Grammar • Câu 8', type:'mcq', q:'Ba enjoys telling jokes. → Ba is interested ______ jokes.', opts:['on telling','in tell','in telling','to tell'], ans:2, exp:'be interested in + V-ing.' },
+      { id:'ta2_g9', sec:'ta2_g', num:'TA2 Grammar • Câu 9', type:'mcq', q:'Sally finally managed to get a job. → Sally finally succeeded ______ a job.', opts:['to get','in getting','on getting','getting'], ans:1, exp:'succeed in + V-ing = manage to + V.' },
+      { id:'ta2_g10', sec:'ta2_g', num:'TA2 Grammar • Câu 10', type:'mcq', q:"He didn't hurry, so he missed the train. → If he ______, he wouldn't have missed the train.", opts:['hurried','has hurried','had hurried','would hurry'], ans:2, exp:'Câu điều kiện loại 3: If + S + had + P2, S + would have + P2.' },
+      { id:'ta2_g11', sec:'ta2_g', num:'TA2 Grammar • Câu 11', type:'mcq', q:'Peter is too young to take part in the club. → Peter ______ to take part in the club.', opts:["isn't enough old","isn't old enough",'is too old',"doesn't old enough"], ans:1, exp:'adj + enough + to V.' },
+      { id:'ta2_g12', sec:'ta2_g', num:'TA2 Grammar • Câu 12', type:'mcq', q:'We visited a patient ______ eyesight had been restored by the surgeon.', opts:['who','whom','which','whose'], ans:3, exp:'whose + danh từ (eyesight) chỉ sở hữu.' },
+      { id:'ta2_g13', sec:'ta2_g', num:'TA2 Grammar • Câu 13', type:'mcq', q:"Because of ______, he must be punished.", opts:['he behaved badly','his bad behavior','he behaves bad','behaved badly'], ans:1, exp:'Because of + cụm danh từ (his bad behavior).' },
+      { id:'ta2_g14', sec:'ta2_g', num:'TA2 Grammar • Câu 14', type:'mcq', q:'John said "I have finished studying my lesson". → John said he ______ finished studying his lesson.', opts:['has','have','had','was'], ans:2, exp:'Câu tường thuật lùi thì: Hiện tại hoàn thành → Quá khứ hoàn thành (had).' },
+      { id:'ta2_g15', sec:'ta2_g', num:'TA2 Grammar • Câu 15', type:'mcq', q:'"Tom is having dinner with us next Saturday" → He said Tom was having dinner with them ______ Saturday.', opts:['next','the previous','the following','last'], ans:2, exp:'next Saturday → the following Saturday.' },
+
+      // ================= LISTENING PART 2 (12 câu: Đề 01 & Đề 06) =================
+      { id:'l1_q8', sec:'l_p2', num:'Nghe Đề 01 • Part 2 - Q8', type:'mcq',
+        q:'You will hear two friends talking about travelling into the town centre. Why does the girl prefer taking the bus to the town centre?',
+        opts:["There's a bus stop near her home.",'She meets someone she knows on it.','The service is very frequent.'], ans:1,
+        script:"Boy: Hi, Angela. Waiting for the bus again? It's just as quick to walk into town from here, you know. Girl: I know it's strange, especially as it takes 15 minutes to walk here from home, but I work in a shop in town on Saturdays with a friend. She lives further out of town, so she gets the bus in. It's a bit more sociable if we go together.",
+        exp:'Cô gái đi xe buýt để đi cùng bạn làm chung cửa hàng cho vui (more sociable).' },
+      { id:'l1_q9', sec:'l_p2', num:'Nghe Đề 01 • Part 2 - Q9', type:'mcq',
+        q:"You will hear two friends talking about a music video they've seen. The friends agree that...",
+        opts:['the song is excellent.','the dancing is original.','the video is well made.'], ans:2,
+        script:"Boy: Have you seen the video for Lionheart's new song yet? Girl: Yes, I watched it last night. It's really not like their other stuff, but I couldn't stop listening to it. Boy: Maybe I'll start to like it once I've heard it a few more times. I don't think I've ever seen such an incredible video, though. Girl: I think they hired a Hollywood director to make it — you can tell because of the quality.",
+        exp:'Cả hai đều khen chất lượng dựng video (incredible video / Hollywood director quality).' },
+      { id:'l1_q10', sec:'l_p2', num:'Nghe Đề 01 • Part 2 - Q10', type:'mcq',
+        q:'You will hear two friends talking about buying a mobile phone. The boy thinks the girl should...',
+        opts:['get the newest model.','go to the phone shop.','look at lots of reviews.'], ans:2,
+        script:"Girl: My parents say I can get a new phone for my birthday. Boy: Hey, that's great. Reading what phone buyers have written about their phones is probably more reliable than listening to a sales assistant telling you which one is best.",
+        exp:'Cậu bé khuyên nên đọc đánh giá của người mua (reviews) vì đáng tin hơn nhân viên bán hàng.' },
+      { id:'l1_q11', sec:'l_p2', num:'Nghe Đề 01 • Part 2 - Q11', type:'mcq',
+        q:'You will hear two friends talking about school. The girl is feeling pleased because she...',
+        opts:['was given a reward for her school work.','was chosen to play in a sports match.','got a high mark for her homework.'], ans:0,
+        script:"Boy: You don't usually look so happy at the end of a school day. Girl: Anyway, you know I finished that physics project last week? Well, the teacher was so impressed with it, she gave me a book.",
+        exp:'Giáo viên rất ấn tượng với dự án Vật lý và tặng cô ấy một cuốn sách (a reward).' },
+      { id:'l1_q12', sec:'l_p2', num:'Nghe Đề 01 • Part 2 - Q12', type:'mcq',
+        q:'You will hear a boy telling his friend about a family visit to some relatives. How did he feel about it?',
+        opts:['worried that he annoyed someone','upset that they stayed so long','sorry when they had to leave'], ans:2,
+        script:"Girl: How was the weekend away? Boy: Good, thanks. I had a really nice time with my cousins and I always miss them for a few days after we come home. Visiting them for only a weekend's a bit cruel in a way. It feels like you've only just arrived and suddenly it's time to go.",
+        exp:'Cậu bé thấy tiếc khi phải về sớm vì cuối tuần trôi qua quá nhanh.' },
+      { id:'l1_q13', sec:'l_p2', num:'Nghe Đề 01 • Part 2 - Q13', type:'mcq',
+        q:'You will hear two friends talking about a new swimming pool. What did the girl like best about it?',
+        opts:['The water is very warm.','There are fun things to do.','Lots of young people use it.'], ans:1,
+        script:"Boy: Have you tried the new pool? It's awesome. Girl: I went with my family last week. I had a few goes on those tubes with the water in — the ones you can go down really fast and end up in the pool. I think I'd go back just to play on them.",
+        exp:'Cô gái thích nhất các ống trượt nước tốc độ cao (fun things to do).' },
+
+      { id:'l6_q8', sec:'l_p2', num:'Nghe Đề 06 • Part 2 - Q8', type:'mcq',
+        q:"You will hear two friends talking about a film they've just seen. Why didn't the boy enjoy the film?",
+        opts:['It was very frightening.','It lasted too long.','It had terrible acting.'], ans:2,
+        script:"Girl: That was a great film. Boy: I haven't seen anything as bad as that for a long time. It's strange because the main characters were played by two quite big stars, but I don't know how they got to be so famous if that's the best they can do. It was all very disappointing.",
+        exp:'Cậu bé thất vọng vì diễn xuất tệ của hai ngôi sao chính (terrible acting).' },
+      { id:'l6_q9', sec:'l_p2', num:'Nghe Đề 06 • Part 2 - Q9', type:'mcq',
+        q:'You will hear two friends talking about some biology homework. The girl suggests that the boy should...',
+        opts:['Ask his teacher for help.','Get information from the internet.','Look in the biology textbook.'], ans:0,
+        script:"Boy: How's your biology homework going? Not very well. I can't work out what I have to do. Girl: Have you seen Mr Benson about it? It might be best, as he set the homework in the first place.",
+        exp:'Cô gái khuyên nên hỏi thầy Benson (Ask his teacher for help).' },
+      { id:'l6_q10', sec:'l_p2', num:'Nghe Đề 06 • Part 2 - Q10', type:'mcq',
+        q:"You will hear two friends talking about an interview with a singer on TV. They agree that...",
+        opts:["The singer's answers were interesting.",'The interviewer was quite rude.','The questions were confusing.'], ans:0,
+        script:"Girl: Once he relaxed a bit, he really spoke about lots of things I didn't know anything about. Boy: I don't think I've ever heard him talk in so much detail about his life before.",
+        exp:'Cả hai đều thấy câu trả lời của ca sĩ rất chi tiết và thú vị.' },
+      { id:'l6_q11', sec:'l_p2', num:'Nghe Đề 06 • Part 2 - Q11', type:'mcq',
+        q:'You will hear a girl telling her friend about a diving trip. How did the girl feel about it?',
+        opts:['Sure she will go again','Glad she went with a relative','Pleased with her diving skills'], ans:1,
+        script:"Girl: I'll think about it, but if I do, I need to make sure I go with my cousin Martin again. It gave me a bit more confidence to be underwater with someone I knew.",
+        exp:'Cô ấy thấy tự tin và vui vì đi cùng anh họ Martin (a relative).' },
+      { id:'l6_q12', sec:'l_p2', num:'Nghe Đề 06 • Part 2 - Q12', type:'mcq',
+        q:'You will hear a girl talking to a friend about basketball. The girl is trying to...',
+        opts:['Explain the rules of the game.','Describe a game she took part in.','Encourage the boy to start playing.'], ans:2,
+        script:"Girl: You'd be a great player — you're real tall. The best way to understand the rules is to play — that way you'd learn them as you were having fun.",
+        exp:'Cô gái khuyến khích cậu bé bắt đầu chơi bóng rổ.' },
+      { id:'l6_q13', sec:'l_p2', num:'Nghe Đề 06 • Part 2 - Q13', type:'mcq',
+        q:"You will hear a boy talking about a trip to a city with his family. Why did the boy's family get lost?",
+        opts:["They couldn't understand their map.",'Someone gave them the wrong directions.','The guidebook contained incorrect information.'], ans:1,
+        script:"Boy: Even though the guidebook was old, it was probably more accurate than the information a guy on the street gave us for getting to Big Ben — we ended up somewhere completely different!",
+        exp:'Một người trên đường chỉ sai đường (wrong directions).' },
+
+      // ================= LISTENING PART 3 (24 câu điền từ: Đề 01 Steven Adams & Đề 06 Sam Kerr) =================
+      ...([
+        ['l1_14','Nghe Đề 01 • Part 3 - Ô (14)','l1_p3',"Steven's mother is from Tonga and his father was",'.',['English']],
+        ['l1_15','Nghe Đề 01 • Part 3 - Ô (15)','l1_p3',"Steven has 17 brothers and sisters, and he's the",'.',['youngest']],
+        ['l1_16','Nghe Đề 01 • Part 3 - Ô (16)','l1_p3','That happiness ended suddenly','his father died.',['when']],
+        ['l1_17','Nghe Đề 01 • Part 3 - Ô (17)','l1_p3','Steven started','school.',['missing']],
+        ['l1_18','Nghe Đề 01 • Part 3 - Ô (18)','l1_p3','He spent his','on the streets of Rotorua.',['days']],
+        ['l1_19','Nghe Đề 01 • Part 3 - Ô (19)','l1_p3','He began to','friendly with young men in a local gang.',['get']],
+        ['l1_20','Nghe Đề 01 • Part 3 - Ô (20)','l1_p3',"Steven's older brother, Warren, decided to take",'.',['action']],
+        ['l1_21','Nghe Đề 01 • Part 3 - Ô (21)','l1_p3','The coach organized a sports scholarship for him at a private','.',['school']],
+        ['l1_22','Nghe Đề 01 • Part 3 - Ô (22)','l1_p3','In the beginning, Steven found it very','to stick to these rules.',['hard']],
+        ['l1_23','Nghe Đề 01 • Part 3 - Ô (23)','l1_p3','He worked hard and graduated','high school.',['from']],
+        ['l1_24','Nghe Đề 01 • Part 3 - Ô (24)','l1_p3','The next year he turned','and joined Oklahoma City Thunder.',['professional']],
+        ['l1_25','Nghe Đề 01 • Part 3 - Ô (25)','l1_p3','He is now a top NBA player and gets','more than $20 million a year.',['paid']],
+
+        ['l6_14','Nghe Đề 06 • Part 3 - Ô (14)','l6_p3','Kelly (fan): Played football at','.',['university']],
+        ['l6_15','Nghe Đề 06 • Part 3 - Ô (15)','l6_p3','Big football fan since','.',['2019']],
+        ['l6_16','Nghe Đề 06 • Part 3 - Ô (16)','l6_p3','Sam Kerr in the World Cup: played for','.',['Australia']],
+        ['l6_17','Nghe Đề 06 • Part 3 - Ô (17)','l6_p3','Scored','goals in the match against Jamaica.',['four','4']],
+        ['l6_18','Nghe Đề 06 • Part 3 - Ô (18)','l6_p3',"Playing style: she's really",', exciting to watch.',['skillful','skilful']],
+        ['l6_19','Nghe Đề 06 • Part 3 - Ô (19)','l6_p3','Playing style: exciting to','.',['watch']],
+        ['l6_20','Nghe Đề 06 • Part 3 - Ô (20)','l6_p3','Personality: a','person.',['nice','modest','nice and modest']],
+        ['l6_21','Nghe Đề 06 • Part 3 - Ô (21)','l6_p3','Personality: helps','.',['younger players']],
+        ['l6_22','Nghe Đề 06 • Part 3 - Ô (22)','l6_p3','In interviews, she talks about her','and teammates.',['parents','her parents']],
+        ['l6_23','Nghe Đề 06 • Part 3 - Ô (23)','l6_p3','She talks about her parents and','.',['teammates','team mates']],
+        ['l6_24','Nghe Đề 06 • Part 3 - Ô (24)','l6_p3','Started playing football when she was','.',['12','twelve']],
+        ['l6_25','Nghe Đề 06 • Part 3 - Ô (25)','l6_p3','Competition question: her mother played','.',['basketball']]
+      ]).map(([id, num, scriptKey, before, after, answers]) => ({
+        id, sec:'l_p3', num, type:'fill',
+        q:'Nghe đoạn audio và điền 1–2 từ hoặc số còn thiếu vào chỗ trống:',
+        before, after, answers,
+        script: PASSAGES[scriptKey],
+        exp:`Đáp án chuẩn: ${answers.join(' / ')}`
+      }))
+    ];
+
+    // Email & Paragraph prompts + Speaking 10 tests
+    const EMAIL_PROMPTS = [
+      { n:1, t:'Hỏi mua quần áo giá rẻ ở Anh (George)', b:['Ask George where to buy cheap clothes','Ask how to get there','Ask opening and closing times'], s:'Hi George,\nI am planning to buy some clothes in your city next week. Could you tell me where I can find cheap clothes? Also, how can I get there from the city centre, and what time does the store open and close?\nBest wishes,\nAlex' },
+      { n:2, t:'Tổ chức tiệc sinh nhật bất ngờ (Sarah)', b:['Explain your plan for a surprise birthday party','Invite Sarah to the party','Ask if she can help with decorations or food'], s:'Dear Sarah,\nA quick message to tell you about my plan to organize a surprise birthday party for David next Saturday at my house. Can you come over? Could you also help me with decorations or bring some fruit? I will prepare the cake.\nBest,\nJoshua' },
+      { n:3, t:'Chuyến du lịch thành phố cuối tuần (Sarah)', b:['Explain your plan for the weekend city break','Invite Sarah to join','Discuss possible dates and destinations'], s:'Hi Sarah,\nMy friends and I are planning a weekend city break next month and we would love you to join us! We are thinking about going either on the 12th or 19th, maybe to Da Nang or Hue. Let me know which suits you best!\nCheers,\nMinh' },
+      { n:4, t:'Giới thiệu cuốn sách hay vừa đọc (John)', b:['Introduce the book and its author','Explain why you enjoyed it','Recommend it & offer to lend your copy'], s:'Hi John,\nI have just finished reading "The Alchemist" by Paulo Coelho and I really loved it! The story is inspiring and easy to read. You should definitely read it — would you like to borrow my copy this weekend?\nBest,\nLinh' },
+      { n:5, t:'Xin lời khuyên làm vườn (Mr. Smith)', b:['Mention your interest in gardening','Say you heard he is an experienced gardener','Ask for tips or advice'], s:'Dear Mr. Smith,\nI recently became very interested in gardening and started growing vegetables in my yard. I heard you are a very experienced gardener, so I was wondering if you could share some tips to help my plants grow well.\nBest regards,\nDavid' },
+      { n:6, t:'Hỏi thông tin tuyển dụng (HR Manager)', b:['Introduce yourself & interest in the company','Mention the job opening','Ask about responsibilities, qualifications & process'], s:'Dear HR Manager,\nThank you for posting the job opening online. My name is David Lee and I am very interested in working for your company. Could you please send me more details regarding job responsibilities, qualifications, and the application process?\nYours faithfully,\nDavid Lee' },
+      { n:7, t:'Cảm ơn giáo viên tiếng Anh', b:['Address teacher & mention your class','Express appreciation','Share how your English improved','Thank them again'], s:'Dear Ms. Anna,\nI am writing from your B1 English class to thank you for your wonderful teaching and support. Thanks to your lessons, my speaking confidence and grammar have improved significantly. Thank you again for all your help!\nBest wishes,\nNam' },
+      { n:8, t:'Mời bạn tham gia sự kiện từ thiện (Emma)', b:['Mention upcoming charity event','Explain purpose','Give date, time, location','Hope she can attend'], s:'Hi Emma,\nI am writing to invite you to a local charity run next Sunday at 7 a.m. in Thong Nhat Park. The event raises money for poor children, which means a lot to me. I really hope you can join us!\nBest,\nHoa' },
+      { n:9, t:'Xin nghỉ phép dự sự kiện gia đình (Mr. Johnson)', b:['Explain family event','State dates & reason','Mention work continuity plan','Express gratitude'], s:'Dear Mr. Johnson,\nI am writing to request two days off on 15th and 16th May to attend my sister\'s wedding. Before leaving, I will complete all urgent tasks and hand over ongoing work to my colleague. Thank you for considering my request.\nYours sincerely,\nLong' },
+      { n:10, t:'Xin phép chủ nhà nuôi thú cưng (Mr. Anderson)', b:['Mention living situation','Explain desire & type of pet','Assure full responsibility','Ask for approval'], s:'Dear Mr. Anderson,\nI have been living happily in Apartment 4B for a year. I am writing to ask for your permission to adopt a small, quiet cat. I assure you I will take full responsibility for keeping the apartment clean and undamaged. Thank you for your consideration.\nYours sincerely,\nTrang' }
+    ];
+
+    const PARAGRAPH_PROMPTS = [
+      { n:1, t:'How to stay healthy and keep fit (120-150 words)', s:'The basis of general well-being is keeping a healthy lifestyle. Diet, exercise, and mental health are all very beneficial for a good life. First of all, a balanced diet is important because it gives the body nutrition and calories to work well, prevent illnesses and control weight. It should include protein, fruits, vegetables, and grains. Second, regular exercise is equally important for maintaining both physical and mental health. Besides strengthening bones and muscles and improving heart health, exercise releases endorphins that reduce stress. The third pillar is mental health. Practices like getting enough sleep, mindfulness, and relaxing with family help reduce anxiety and keep a positive outlook. In conclusion, following a healthy lifestyle not only improves physical health but also brings long-term happiness.' },
+      { n:2, t:'An achievement in your life you are proud of', s:'One of the achievements I am most proud of is passing my university entrance exam with high scores. It happened two years ago after months of hard work. To reach this goal, I created a strict study timetable, revised every subject carefully, and practiced many mock tests with my friends. Whenever I felt stressed, my parents encouraged me to stay focused. When I finally saw my name on the admission list, I felt overjoyed and deeply relieved. This achievement taught me that patience and determination can turn big dreams into reality.' },
+      { n:3, t:'A book you have recently read and enjoyed', s:'Recently, I read a fascinating novel called "The Alchemist" by Paulo Coelho. The book tells the story of Santiago, a young shepherd who travels from Spain to Egypt in search of a hidden treasure. Along his journey, he meets inspiring people and learns valuable lessons about listening to his heart and never giving up on his dreams. I truly enjoyed this book because the language is simple yet deeply meaningful. Reading it gave me strong motivation to pursue my own goals in life.' },
+      { n:4, t:'A sport or leisure activity you enjoy', s:'Badminton is the sport I enjoy the most in my free time. I usually play it three times a week in the late afternoon at a local sports centre near my house with my close friends. Playing badminton is wonderful because it is fun, affordable, and suitable for all ages. Physically, it helps me stay fit, burn calories, and improve my reflexes. Mentally, it is a great way to relieve stress after long hours of studying and strengthen friendships.' },
+      { n:5, t:'Your favourite film', s:'My favourite film of all time is "Forrest Gump", a classic drama starring Tom Hanks. I first watched it at home with my family two years ago and immediately fell in love with it. The movie follows the extraordinary life of Forrest, a kind-hearted and simple man who witnesses many historic events while staying loyal to the people he loves. I admire this film because it blends humour and emotion brilliantly, reminding us to stay honest, brave, and optimistic in every situation.' },
+      { n:6, t:'Something very interesting you found on the Internet', s:'Last month, I came across a fascinating free online course about how the human brain learns languages on YouTube. The video explained scientifically why spaced repetition and active speaking work much better than passive reading. I found it extremely interesting because it used clear animations and real-life examples that anyone could apply immediately. Since watching it, I have changed the way I study English vocabulary and noticed a huge improvement in my memory.' },
+      { n:7, t:'Your favourite subject', s:'English has always been my favourite subject since I was in secondary school. I love it because it is not just an academic subject, but also a practical bridge to the world. Through learning English, I can watch international films without subtitles, read useful materials for my major, and make friends from different countries. Moreover, being fluent in English will open up better career opportunities after graduation. Therefore, I try to practice listening and speaking every day.' },
+      { n:8, t:'The importance of smartphones in your life', s:'Smartphones play an indispensable role in my daily life. Firstly, they allow me to stay connected with my family and friends anytime through calls, messages, and video chats. Secondly, my smartphone is a powerful learning tool; I use dictionary apps, online flashcards, and e-books to study whenever I have spare time. In addition, it helps me navigate roads, manage my schedule, and make cashless payments quickly. Although we should avoid spending too much time on screens, a smartphone is truly essential today.' },
+      { n:9, t:'The most important invention or discovery to your life', s:'In my opinion, the Internet is the most important invention in modern history. Developed in the late twentieth century, it has completely transformed the way people communicate, work, and learn. Thanks to the Internet, I can access vast libraries of knowledge in seconds, attend online classes, and collaborate with teammates from anywhere. It also connects families who live far apart. Without the Internet, modern education, business, and daily convenience would be unimaginable.' },
+      { n:10, t:'A memorable family experience', s:'One of the most memorable experiences with my family was our summer trip to Da Nang last year. My parents, my younger sister, and I spent four wonderful days exploring beautiful beaches, visiting Ba Na Hills, and enjoying delicious local seafood. On the second evening, we walked along the Han River and watched the Dragon Bridge breathe fire together. Everyone laughed so much and forgot all their daily worries. That trip brought us even closer and created memories I will treasure forever.' }
+    ];
+
+    const SPEAKING_TESTS = [
+      { n:1, topic:'Health & Keeping Fit', p1:['What is your name?','Where are you from?','Are you studying or working now?','What do you like doing in your free time?','Do you eat a healthy diet?','Do you suffer from stress?','What do you do to keep fit?'], p2t:'Talk about some ways to stay healthy and keep fit.', p2b:['What kind of food and drinks we should eat','What some good exercises are','What a good sleeping habit is','How to improve our mental health'], p3:['On average, how much sleep is enough for babies, adults and old-aged people?','What are the benefits of having a routine for kids at school?'] },
+      { n:2, topic:'Personal Achievement', p1:['What is your name?','Where are you from?','Is it important to go to university? Why/Why not?','How do you feel when you get high marks?','What subject are you good at?'], p2t:'Describe something you have achieved and you are proud of.', p2b:['What you have achieved','When you achieved it','What you did to achieve it','Explain why you are proud of this achievement'], p3:['What would you like to achieve in the next five years?','Have your life goals changed since your childhood?'] },
+      { n:3, topic:'Books & Reading', p1:['What is your name?','Do you like reading books?','What kinds of book do you like?','Do you like paper books or online books?'], p2t:"Describe a book you've recently read and enjoyed.", p2b:['What kind of book it is','What it is about','Why you enjoy reading it'], p3:['Do you agree that nowadays people do not like reading books as they used to?','What kind of books do children read nowadays?'] },
+      { n:4, topic:'Sports & Leisure', p1:['What is your most favorite sport?','Can you name some winter sports?','Why do some people like going to the gym centres?'], p2t:'Talk about one of your sport or leisure activities.', p2b:['What it is','How often you play/do it','Where you do it','Explain why you like to do it'], p3:['Do you think outdoor activities are more beneficial than indoor activities?','What is the most popular leisure activity in your country?'] },
+      { n:5, topic:'Favourite Film', p1:['Do you like going to the cinema?','Do you want to go alone or with your friends?','Why do some people enjoy watching films online?'], p2t:'Describe one of your favourite films.', p2b:['What it was about','When and where you watched it','How you felt about it','Explain why it is your favourite film'], p3:['What are the differences between watching movies at home and in the cinema?','What can we learn from watching movies?'] },
+      { n:6, topic:'Social Media', p1:['Do you use social media networks? What are they?','How long do you spend on social networks every day?','What problems may you have when spending too much time on the internet?'], p2t:'Describe something very interesting on social media.', p2b:['When it was','Where you saw it','What you saw','Explain why you think it was interesting'], p3:['Do you think social media is safe for children? Why/Why not?','What is the most popular social media in Vietnam? Why?'] },
+      { n:7, topic:'Favourite Subject', p1:['What do you do to get good marks?','Have you ever failed an exam?','Were you happy when you got into university?'], p2t:'Talk about your favorite subject.', p2b:['What subject it is','When you started studying it','Why you like it','How important it is to your life'], p3:['Why did you choose to go to university?','What is your plan after graduation?'] },
+      { n:8, topic:'Electronic Device', p1:['Do you have a smartphone?','What functions of the phone do you use most?','How often do you use the phone to talk to friends and family?'], p2t:'Talk about your favorite electronic device.', p2b:['What it is','How long you have had it','Why it is your favorite object'], p3:["What would you do if you didn't have your phone for a week?",'What are the disadvantages of technology in your opinion?'] },
+      { n:9, topic:'Important Invention', p1:['What famous inventors do you know?','When did you buy or get your first mobile phone?','Do you use the Internet?'], p2t:'Talk about the most important invention.', p2b:['What it is','How it was invented','Why it is the most important'], p3:['Can you tell the names of some technical equipment in your house?','What is the most helpful application to your studying?'] },
+      { n:10, topic:'Family Experience', p1:['Who is the funniest person in your family?','Do your family often get together every day?','Do you often take advice from your parents?'], p2t:'Describe a memorable family experience.', p2b:['What you did','Who were with you','How you felt','Why the experience was memorable to you'], p3:['Who is the person you admire most in your family and why?','Do you have a large or small family?'] }
+    ];
+
+    /*************************************************************************
+     * 2. STATE & PERSISTENCE
+     *************************************************************************/
+    const $ = id => document.getElementById(id);
+    const STORAGE_KEY = 'quiz_solo_b1_v2';
+    let progress = {}; // { [id]: { seen: true, right: 0, wrong: 0, mem: false } }
+    try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
+
+    let activeSec = SECTIONS[0].id;
+    let queue = [];
+    let idx = 0;
+    let mode = 'all'; // 'all' | 'wrong' | 'flash' | 'new'
+    let answered = false;
+    let shownOrder = [];
+    let sessionRight = 0;
+    let sessionWrong = 0;
+
+    // Memorize panel state
+    let memHideAns = false;
+    let memOnlyUnmem = false;
+    let memShuffleList = null;
+
+    // Studio state
+    let studioTab = 'write';
+    let spkTestNum = 1;
+    let spkSeconds = 180;
+    let spkTimer = null;
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+    }
+    function rec(id) { return progress[id] || {}; }
+
+    function showToast(msg, type = 'info') {
+      const wrap = $('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast' + (type === 'warn' ? ' warn' : '');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function normalizeText(s) {
+      return (s || '').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+    }
+
+    /*************************************************************************
+     * 3. AUDIO TTS (WEB SPEECH API)
+     *************************************************************************/
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ đọc giọng nói TTS.', 'warn');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = parseFloat($('tts-rate').value) || 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith('en-GB')) || voices.find(v => v.lang.startsWith('en'));
+      if (enVoice) u.voice = enVoice;
+      window.speechSynthesis.speak(u);
+      showToast('🔊 Đang phát Audio tiếng Anh...');
+    }
+
+    function stopTTS() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    /*************************************************************************
+     * 4. STATS & SECTION GRID
+     *************************************************************************/
+    function updateStats() {
+      let seen = 0, right = 0, wrong = 0, mem = 0;
+      for (const q of BANK) {
+        const p = rec(q.id);
+        if (p.seen) seen++;
+        right += p.right || 0;
+        wrong += p.wrong || 0;
+        if (p.mem) mem++;
+      }
+      $('st-total').textContent = BANK.length;
+      $('st-seen').textContent = seen;
+      $('st-right').textContent = right;
+      $('st-wrong').textContent = wrong;
+      $('st-mem').textContent = mem;
+    }
+
+    function renderSections() {
+      const root = $('sections-grid');
+      root.innerHTML = '';
+      for (const s of SECTIONS) {
+        const arr = BANK.filter(q => q.sec === s.id);
+        const seenCount = arr.filter(q => rec(q.id).seen).length;
+        const wrongCount = arr.filter(q => (rec(q.id).wrong || 0) > 0).length;
+        const memCount = arr.filter(q => rec(q.id).mem).length;
+
+        const btn = document.createElement('button');
+        btn.className = 'chapter' + (activeSec === s.id ? ' active' : '');
+        btn.innerHTML = `
+          <div>
+            <span class="chapter-tag">${s.tag}</span>
+            <b>${s.title}</b>
+            <div class="small muted">${s.desc}</div>
+          </div>
+          <p class="muted small">Đã học ${seenCount}/${arr.length} · Sai ${wrongCount} · Thuộc ${memCount}</p>
+        `;
+        btn.onclick = () => {
+          activeSec = s.id;
+          memShuffleList = null;
+          renderSections();
+          if (!$('memorize-panel').classList.contains('hide')) renderMemorizePanel();
+        };
+        root.appendChild(btn);
+      }
+      const cur = SECTIONS.find(x => x.id === activeSec);
+      $('selection-text').textContent = `Đang chọn: ${cur.title} (${cur.desc}). Bấm “▶ Bắt đầu ôn phần này” hoặc “🧠 Học thuộc”.`;
+      updateStats();
+    }
+
+    /*************************************************************************
+     * 5. QUIZ SOLO & FLASHCARD ENGINE
+     *************************************************************************/
+    function closeSpecialPanels() {
+      $('memorize-panel').classList.add('hide');
+      $('studio-panel').classList.add('hide');
+    }
+
+    function startQuiz(m = 'all') {
+      stopTTS();
+      closeSpecialPanels();
+      mode = m;
+      queue = BANK.filter(q => {
+        if (q.sec !== activeSec) return false;
+        if (m === 'wrong') return (rec(q.id).wrong || 0) > 0;
+        if (m === 'new') return !rec(q.id).seen;
+        return true;
+      });
+
+      if (!queue.length) {
+        showToast(
+          m === 'wrong' ? 'Phần này chưa có câu sai nào!' :
+          m === 'new' ? 'Bạn đã học hết các câu trong phần này!' :
+          'Không có câu hỏi nào.',
+          'warn'
+        );
+        return;
+      }
+
+      if ($('chk-mix').checked) {
+        queue = queue.slice().sort(() => Math.random() - 0.5);
+      }
+      const limit = Number($('limit-select').value);
+      if (limit > 0) queue = queue.slice(0, limit);
+
+      idx = 0;
+      sessionRight = 0;
+      sessionWrong = 0;
+      $('game-panel').classList.remove('hide');
+      $('done-panel').classList.add('hide');
+      renderQuestion();
+      $('game-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderQuestion() {
+      stopTTS();
+      if (idx >= queue.length) {
+        $('game-panel').classList.add('hide');
+        $('done-panel').classList.remove('hide');
+        const cur = SECTIONS.find(x => x.id === activeSec);
+        $('done-result').innerHTML = mode === 'flash'
+          ? `Bạn đã xem xong <b>${queue.length}</b> thẻ Flashcard của phần <b>${cur.title}</b>.`
+          : `Bạn đã hoàn thành <b>${queue.length}</b> câu của phần <b>${cur.title}</b> • Đúng: <b style="color:#5ae0b9">${sessionRight}</b> • Sai: <b style="color:#f08787">${sessionWrong}</b>.`;
+        $('done-panel').scrollIntoView({ behavior: 'smooth' });
+        renderSections();
+        return;
+      }
+
+      const q = queue[idx];
+      answered = false;
+      progress[q.id] = progress[q.id] || {};
+      progress[q.id].seen = true;
+      save();
+      updateStats();
+
+      const curSec = SECTIONS.find(x => x.id === activeSec);
+      $('g-position').textContent = `Câu ${idx + 1}/${queue.length}`;
+      $('g-mode').textContent = `${curSec.title} · ${mode === 'flash' ? 'Flashcard' : (q.type === 'fill' ? 'Điền từ' : 'Trắc nghiệm')}`;
+      $('g-fill').style.width = ((100 * idx) / queue.length) + '%';
+      $('g-meta').textContent = q.num;
+
+      // Mark memorized button
+      updateMarkMemBtn(q.id);
+
+      // Audio tools (Listening)
+      const audioTools = $('g-audio-tools');
+      if (q.script) {
+        audioTools.classList.remove('hide');
+        $('g-play-audio').onclick = () => speakText(q.script);
+        $('g-stop-audio').onclick = stopTTS;
+        $('g-toggle-script').onclick = () => {
+          const sb = $('g-script-box');
+          if (sb) sb.classList.toggle('hide');
+        };
+      } else {
+        audioTools.classList.add('hide');
+      }
+
+      // Context / Passage / Notice / Script
+      const ctxWrap = $('g-context-wrap');
+      ctxWrap.innerHTML = '';
+      if (q.context) {
+        ctxWrap.classList.remove('hide');
+        ctxWrap.innerHTML = `
+          <div class="context-box notice">
+            <div class="context-header" style="color:#ffce7b"><span>${q.contextTitle || 'Thông báo'}</span></div>
+            <div>${q.context}</div>
+          </div>`;
+      } else if (q.passageKey && PASSAGES[q.passageKey]) {
+        ctxWrap.classList.remove('hide');
+        ctxWrap.innerHTML = `
+          <div class="context-box">
+            <div class="context-header">
+              <span>📖 Bài đọc tham chiếu</span>
+              <button class="btn sm" onclick="this.parentElement.nextElementSibling.classList.toggle('hide')">Thu gọn / Mở rộng</button>
+            </div>
+            <div>${PASSAGES[q.passageKey]}</div>
+          </div>`;
+      } else if (q.script) {
+        ctxWrap.classList.remove('hide');
+        ctxWrap.innerHTML = `
+          <div id="g-script-box" class="context-box hide">
+            <div class="context-header"><span>📄 Tapescript (Nội dung bài nghe)</span></div>
+            <div>${q.script}</div>
+          </div>`;
+      } else {
+        ctxWrap.classList.add('hide');
+      }
+
+      // Question text
+      $('g-question').textContent = q.q;
+      $('g-feedback').className = 'feedback hide';
+      $('g-feedback').innerHTML = '';
+      $('btn-prev').disabled = idx === 0;
+      $('btn-next').disabled = mode !== 'flash';
+      $('btn-next').textContent = idx === queue.length - 1 ? 'Hoàn thành ✓' : 'Câu tiếp →';
+
+      const choicesEl = $('g-choices');
+      choicesEl.innerHTML = '';
+
+      // ---- FLASHCARD MODE ----
+      if (mode === 'flash') {
+        const card = document.createElement('div');
+        card.className = 'flash';
+        const promptLine = q.type === 'fill'
+          ? `→ ${q.before} [ ______ ] ${q.after}\n\n👆 Chạm vào đây để lật xem đáp án đúng`
+          : '👆 Chạm vào đây để lật xem đáp án đúng';
+        card.textContent = promptLine;
+        let opened = false;
+        card.onclick = () => {
+          opened = !opened;
+          if (opened) {
+            const ansText = q.type === 'fill'
+              ? q.answers.join(' / ')
+              : `${'ABCDE'[q.ans]}. ${q.opts[q.ans]}`;
+            card.innerHTML = `
+              ${q.type === 'fill' ? `<div>→ ${q.before} <b style="color:#5ae0b9">${q.answers[0]}</b> ${q.after}</div>` : ''}
+              <div class="flash-ans">✔ Đáp án đúng: ${ansText}</div>
+              ${q.exp ? `<div class="small muted" style="margin-top:10px">💡 ${q.exp}</div>` : ''}
+            `;
+          } else {
+            card.textContent = promptLine;
+          }
+        };
+        choicesEl.appendChild(card);
+        return;
+      }
+
+      // ---- FILL-IN-THE-BLANK MODE (Writing Rewrite / TA2 Rewrite / Listening Part 3) ----
+      if (q.type === 'fill') {
+        const box = document.createElement('div');
+        box.className = 'fill-box';
+        box.innerHTML = `
+          <div>→ ${q.before} <input id="solo-fill-inp" class="fill-input" type="text" placeholder="Nhập đáp án..." autocomplete="off" /> ${q.after}</div>
+          <div class="toolbar" style="margin:12px 0 0">
+            <button id="solo-fill-check" class="btn primary">Kiểm tra (Enter)</button>
+            <button id="solo-fill-show" class="btn sm">👁 Xem đáp án</button>
+          </div>
+        `;
+        choicesEl.appendChild(box);
+        const inp = $('solo-fill-inp');
+        setTimeout(() => inp.focus(), 50);
+
+        const checkFill = (forceShow = false) => {
+          if (answered) return;
+          const val = normalizeText(inp.value);
+          if (!val && !forceShow) {
+            showToast('Hãy nhập đáp án trước khi kiểm tra!', 'warn');
+            return;
+          }
+          answered = true;
+          inp.disabled = true;
+          $('solo-fill-check').disabled = true;
+          $('solo-fill-show').disabled = true;
+
+          const ok = !forceShow && q.answers.some(a => normalizeText(a) === val);
+          const fb = $('g-feedback');
+          fb.classList.remove('hide');
+          if (ok) {
+            fb.classList.add('ok');
+            fb.innerHTML = `✔ <b>Chính xác!</b> Đáp án chuẩn: <b>${q.answers.join(' / ')}</b>`;
+            sessionRight++;
+            progress[q.id].right = (progress[q.id].right || 0) + 1;
+          } else {
+            fb.classList.add('err');
+            fb.innerHTML = `✕ <b>Chưa chính xác.</b> Đáp án đúng: <b>${q.answers.join(' / ')}</b>`;
+            sessionWrong++;
+            progress[q.id].wrong = (progress[q.id].wrong || 0) + 1;
+          }
+          save();
+          updateStats();
+          $('btn-next').disabled = false;
+        };
+
+        $('solo-fill-check').onclick = () => checkFill(false);
+        $('solo-fill-show').onclick = () => checkFill(true);
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (!answered) checkFill(false);
+            else { idx++; renderQuestion(); }
+          }
+        });
+        return;
+      }
+
+      // ---- MCQ / TRUE-FALSE MODE ----
+      const count = q.opts.length;
+      shownOrder = Array.from({ length: count }, (_, i) => i);
+      if ($('chk-mix-opts').checked && q.type !== 'tf') {
+        shownOrder.sort(() => Math.random() - 0.5);
+      }
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      shownOrder.forEach((origIdx, dispIdx) => {
+        const b = document.createElement('button');
+        b.className = 'opt';
+        b.innerHTML = `<b>${letters[dispIdx]}</b><span>${q.opts[origIdx]}</span>`;
+        b.onclick = () => handleMCQAnswer(origIdx);
+        choicesEl.appendChild(b);
+      });
+    }
+
+    function handleMCQAnswer(origChoice) {
+      if (answered) return;
+      answered = true;
+      const q = queue[idx];
+      const ok = origChoice === q.ans;
+      const buttons = $('g-choices').children;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      let correctDispLetter = letters[q.ans];
+
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+        if (shownOrder[i] === q.ans) {
+          buttons[i].classList.add('correct');
+          correctDispLetter = letters[i];
+        } else if (shownOrder[i] === origChoice) {
+          buttons[i].classList.add('wrong');
+        }
+      }
+
+      const fb = $('g-feedback');
+      fb.classList.remove('hide');
+      if (ok) {
+        fb.classList.add('ok');
+        fb.innerHTML = `✔ <b>Chính xác!</b> ${q.exp ? `<br><span class="small">${q.exp}</span>` : ''}`;
+        sessionRight++;
+        progress[q.id].right = (progress[q.id].right || 0) + 1;
+      } else {
+        fb.classList.add('err');
+        fb.innerHTML = `✕ <b>Chưa đúng.</b> Đáp án đúng: <b>${correctDispLetter}. ${q.opts[q.ans]}</b>${q.exp ? `<br><span class="small">${q.exp}</span>` : ''}`;
+        sessionWrong++;
+        progress[q.id].wrong = (progress[q.id].wrong || 0) + 1;
+      }
+      save();
+      updateStats();
+      $('btn-next').disabled = false;
+    }
+
+    function updateMarkMemBtn(qid) {
+      const isMem = !!rec(qid).mem;
+      const btn = $('btn-mark-mem');
+      btn.textContent = isMem ? '✅ Đã thuộc' : '☐ Đánh dấu thuộc';
+      btn.className = isMem ? 'btn sm primary' : 'btn sm';
+    }
+
+    $('btn-mark-mem').onclick = () => {
+      if (!queue[idx]) return;
+      const qid = queue[idx].id;
+      progress[qid] = progress[qid] || {};
+      progress[qid].mem = !progress[qid].mem;
+      save();
+      updateMarkMemBtn(qid);
+      updateStats();
+    };
+
+    /*************************************************************************
+     * 6. CHẾ ĐỘ HỌC THUỘC NHANH (CHỈ CÂU HỎI & ĐÁP ÁN ĐÚNG)
+     *************************************************************************/
+    function openMemorizePanel() {
+      stopTTS();
+      $('game-panel').classList.add('hide');
+      $('done-panel').classList.add('hide');
+      $('studio-panel').classList.add('hide');
+      $('memorize-panel').classList.remove('hide');
+      renderMemorizePanel();
+      $('memorize-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderMemorizePanel() {
+      const search = ($('mem-search').value || '').trim().toLowerCase();
+      let list = BANK.filter(q => q.sec === activeSec);
+      if (memShuffleList) {
+        const orderMap = new Map(memShuffleList.map((id, i) => [id, i]));
+        list = list.slice().sort((a, b) => (orderMap.get(a.id) ?? 9999) - (orderMap.get(b.id) ?? 9999));
+      }
+      if (memOnlyUnmem) list = list.filter(q => !rec(q.id).mem);
+      if (search) {
+        list = list.filter(q => {
+          const ansStr = q.type === 'fill' ? q.answers.join(' ') : q.opts[q.ans];
+          const text = `${q.num} ${q.q} ${q.before || ''} ${q.after || ''} ${q.context || ''} ${ansStr}`.toLowerCase();
+          return text.includes(search);
+        });
+      }
+
+      const curSec = SECTIONS.find(x => x.id === activeSec);
+      const totalSec = BANK.filter(q => q.sec === activeSec).length;
+      const doneSec = BANK.filter(q => q.sec === activeSec && rec(q.id).mem).length;
+      $('mem-summary').textContent = `Phần: ${curSec.title} • Hiển thị ${list.length} câu • Đã thuộc: ${doneSec}/${totalSec} câu.`;
+      $('mem-hide-btn').textContent = memHideAns ? '👁 Đang ẩn đáp án (Bấm vào thẻ để xem)' : '🙈 Ẩn đáp án để tự nhẩm';
+      $('mem-only-unmem-btn').textContent = memOnlyUnmem ? '📌 Đang lọc: Chưa thuộc' : '📌 Chỉ hiện chưa thuộc';
+
+      const root = $('mem-list');
+      if (!list.length) {
+        root.innerHTML = `<div class="muted small" style="padding:18px;text-align:center;grid-column:1/-1">Không có câu nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      root.innerHTML = list.map(q => {
+        const isDone = !!rec(q.id).mem;
+        const qDisplay = q.type === 'fill'
+          ? `${q.q}\n→ ${q.before} [ ... ] ${q.after}`
+          : (q.context ? `${q.context}\n\n❓ ${q.q}` : q.q);
+        const ansDisplay = q.type === 'fill'
+          ? q.answers.join(' / ')
+          : `${'ABCDE'[q.ans]}. ${q.opts[q.ans]}`;
+
+        return `
+          <div class="mem-card ${isDone ? 'done' : ''}">
+            <div>
+              <div class="foot" style="margin-bottom:8px">
+                <span class="pill">${q.num}</span>
+                <button class="btn sm ${isDone ? 'primary' : ''}" onclick="toggleMemCard('${q.id}')">
+                  ${isDone ? '✅ Đã thuộc' : '☐ Đã thuộc'}
+                </button>
+              </div>
+              <div class="mem-q">${qDisplay}</div>
+            </div>
+            <div class="mem-a ${memHideAns ? 'blurred' : ''}" onclick="if(memHideAns) this.classList.toggle('blurred')">
+              ✔ Đáp án: ${ansDisplay}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleMemCard(qid) {
+      progress[qid] = progress[qid] || {};
+      progress[qid].mem = !progress[qid].mem;
+      save();
+      renderMemorizePanel();
+      renderSections();
+    }
+
+    $('mem-search').oninput = renderMemorizePanel;
+    $('mem-shuffle-btn').onclick = () => {
+      const ids = BANK.filter(q => q.sec === activeSec).map(q => q.id).sort(() => Math.random() - 0.5);
+      memShuffleList = ids;
+      renderMemorizePanel();
+      showToast('🔀 Đã đảo thứ tự thẻ học thuộc!');
+    };
+    $('mem-hide-btn').onclick = () => { memHideAns = !memHideAns; renderMemorizePanel(); };
+    $('mem-only-unmem-btn').onclick = () => { memOnlyUnmem = !memOnlyUnmem; renderMemorizePanel(); };
+
+    /*************************************************************************
+     * 7. XƯỞNG VIẾT EMAIL/ĐOẠN VĂN & LUYỆN NÓI (10 ĐỀ + BẤM GIỜ)
+     *************************************************************************/
+    function openStudioPanel() {
+      stopTTS();
+      $('game-panel').classList.add('hide');
+      $('done-panel').classList.add('hide');
+      $('memorize-panel').classList.add('hide');
+      $('studio-panel').classList.remove('hide');
+      renderStudio();
+      $('studio-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchStudioTab(tab) {
+      studioTab = tab;
+      $('studio-tab-write').className = tab === 'write' ? 'btn primary' : 'btn';
+      $('studio-tab-speak').className = tab === 'speak' ? 'btn primary' : 'btn';
+      renderStudio();
+    }
+
+    function renderStudio() {
+      const body = $('studio-body');
+      if (studioTab === 'write') {
+        body.innerHTML = `
+          <div class="two-col">
+            <div class="sub-card">
+              <h3>📧 Part 2: Viết Email (35–45 từ)</h3>
+              <select id="st-email-sel" style="width:100%;margin-bottom:10px" onchange="updateEmailPrompt()">
+                ${EMAIL_PROMPTS.map((e, i) => `<option value="${i}">Đề ${e.n}: ${e.t}</option>`).join('')}
+              </select>
+              <ul id="st-email-bullets" class="small muted" style="padding-left:18px;line-height:1.6"></ul>
+              <textarea id="st-email-ta" rows="6" style="width:100%;margin-top:8px" placeholder="Nhập email tiếng Anh của bạn..." oninput="countWords('st-email-ta','st-email-wc',35)"></textarea>
+              <div class="foot" style="margin-top:8px">
+                <span id="st-email-wc" class="small muted">0 từ (yêu cầu ≥ 35 từ)</span>
+                <button class="btn sm accent" onclick="$('st-email-sample').classList.toggle('hide')">👁 Bài mẫu</button>
+              </div>
+              <div id="st-email-sample" class="context-box hide" style="margin-top:10px"></div>
+            </div>
+
+            <div class="sub-card">
+              <h3>📝 Part 3: Viết Đoạn văn (120–150 từ)</h3>
+              <select id="st-para-sel" style="width:100%;margin-bottom:10px" onchange="updateParaPrompt()">
+                ${PARAGRAPH_PROMPTS.map((p, i) => `<option value="${i}">Đề ${p.n}: ${p.t}</option>`).join('')}
+              </select>
+              <div id="st-para-topic" class="small" style="color:#5ae0b9;font-weight:700;margin-bottom:8px"></div>
+              <textarea id="st-para-ta" rows="8" style="width:100%" placeholder="Viết đoạn văn (Mở đoạn - Thân đoạn - Kết đoạn)..." oninput="countWords('st-para-ta','st-para-wc',120)"></textarea>
+              <div class="foot" style="margin-top:8px">
+                <span id="st-para-wc" class="small muted">0 từ (yêu cầu ≥ 120 từ)</span>
+                <button class="btn sm accent" onclick="$('st-para-sample').classList.toggle('hide')">👁 Bài mẫu</button>
+              </div>
+              <div id="st-para-sample" class="context-box hide" style="margin-top:10px"></div>
+            </div>
+          </div>
+        `;
+        updateEmailPrompt();
+        updateParaPrompt();
+      } else {
+        const sp = SPEAKING_TESTS.find(x => x.n === spkTestNum) || SPEAKING_TESTS[0];
+        body.innerHTML = `
+          <div class="two-col">
+            <div class="sub-card">
+              <div class="foot" style="margin-bottom:12px">
+                <select onchange="spkTestNum=Number(this.value);renderStudio()" style="flex:1">
+                  ${SPEAKING_TESTS.map(s => `<option value="${s.n}" ${s.n === sp.n ? 'selected' : ''}>Đề ${String(s.n).padStart(2,'0')}: ${s.topic}</option>`).join('')}
+                </select>
+                <button class="btn sm primary" onclick="spkTestNum=Math.floor(Math.random()*10)+1;renderStudio();showToast('🎲 Đã bốc Đề '+spkTestNum)">🎲 Bốc đề</button>
+              </div>
+              <div class="pill" style="margin-bottom:6px">PART 1: INTERVIEW (2–3 phút)</div>
+              <ol class="small" style="padding-left:18px;line-height:1.7;margin-top:4px">${sp.p1.map(x => `<li>${x}</li>`).join('')}</ol>
+
+              <div class="context-box" style="margin:12px 0">
+                <div class="context-header"><span>PART 2: LONG TURN (Chuẩn bị 3-5p • Nói 2-3p)</span></div>
+                <b>${sp.p2t}</b>
+                <ul style="padding-left:18px;margin:6px 0 0">${sp.p2b.map(x => `<li>${x}</li>`).join('')}</ul>
+              </div>
+
+              <div class="pill" style="margin-bottom:6px">PART 3: TWO-WAY DISCUSSION (3–4 phút)</div>
+              <ol class="small" style="padding-left:18px;line-height:1.7;margin-top:4px">${sp.p3.map(x => `<li>${x}</li>`).join('')}</ol>
+            </div>
+
+            <div class="sub-card">
+              <h3 style="text-align:center">⏱ Đồng hồ bấm giờ phần Nói</h3>
+              <div id="spk-clock" class="timer-big">${formatMMSS(spkSeconds)}</div>
+              <div class="toolbar" style="justify-content:center">
+                <button class="btn sm" onclick="setSpkSec(120)">Part 1 (2:00)</button>
+                <button class="btn sm" onclick="setSpkSec(180)">Part 2 (3:00)</button>
+                <button class="btn sm" onclick="setSpkSec(240)">Part 3 (4:00)</button>
+              </div>
+              <div class="toolbar" style="justify-content:center">
+                <button id="spk-toggle-btn" class="btn primary" onclick="toggleSpkClock()">▶ Bắt đầu</button>
+                <button class="btn" onclick="setSpkSec(180)">↺ Đặt lại</button>
+              </div>
+              <div class="context-box" style="margin-top:14px">
+                <div class="context-header"><span>💡 Mẹo ăn điểm Nói B1</span></div>
+                • Tránh trả lời chỉ Yes/No — luôn kèm lý do (because) &amp; ví dụ (for example).<br/>
+                • Câu giờ tự nhiên: <i>"That's an interesting question...", "Personally, I think...", "To be honest..."</i><br/>
+                • Mở bài Part 2: <i>"I'd like to talk about..."</i>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateEmailPrompt() {
+      const e = EMAIL_PROMPTS[Number($('st-email-sel').value)];
+      $('st-email-bullets').innerHTML = e.b.map(x => `<li>${x}</li>`).join('');
+      $('st-email-sample').textContent = e.s;
+    }
+    function updateParaPrompt() {
+      const p = PARAGRAPH_PROMPTS[Number($('st-para-sel').value)];
+      $('st-para-topic').textContent = 'Đề bài: ' + p.t;
+      $('st-para-sample').textContent = p.s;
+    }
+    function countWords(taId, outId, minW) {
+      const txt = ($(taId).value || '').trim();
+      const n = txt ? txt.split(/\s+/).length : 0;
+      const out = $(outId);
+      out.textContent = `${n} từ (yêu cầu ≥ ${minW} từ)` + (n >= minW ? ' ✔ Đạt' : '');
+      out.style.color = n >= minW ? '#5ae0b9' : '#b0bdd9';
+    }
+    function formatMMSS(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2,'0')}:${String(sec % 60).padStart(2,'0')}`;
+    }
+    function setSpkSec(sec) {
+      if (spkTimer) { clearInterval(spkTimer); spkTimer = null; }
+      spkSeconds = sec;
+      if ($('spk-clock')) $('spk-clock').textContent = formatMMSS(spkSeconds);
+      if ($('spk-toggle-btn')) $('spk-toggle-btn').textContent = '▶ Bắt đầu';
+    }
+    function toggleSpkClock() {
+      const btn = $('spk-toggle-btn');
+      if (spkTimer) {
+        clearInterval(spkTimer);
+        spkTimer = null;
+        if (btn) btn.textContent = '▶ Tiếp tục';
+      } else {
+        if (btn) btn.textContent = '⏸ Tạm dừng';
+        spkTimer = setInterval(() => {
+          if (spkSeconds > 0) {
+            spkSeconds--;
+            if ($('spk-clock')) $('spk-clock').textContent = formatMMSS(spkSeconds);
+          } else {
+            clearInterval(spkTimer);
+            spkTimer = null;
+            if (btn) btn.textContent = '⏰ Hết giờ';
+            showToast('⏰ Hết giờ cho phần Nói!', 'warn');
+          }
+        }, 1000);
+      }
+    }
+
+    /*************************************************************************
+     * 8. EVENTS, MODAL & EXPORT
+     *************************************************************************/
+    $('btn-start').onclick = () => startQuiz('all');
+    $('btn-retry').onclick = () => startQuiz('wrong');
+    $('btn-flash').onclick = () => startQuiz('flash');
+    $('btn-new').onclick = () => startQuiz('new');
+    $('btn-memorize').onclick = openMemorizePanel;
+    $('btn-studio').onclick = openStudioPanel;
+
+    $('btn-prev').onclick = () => { if (idx > 0) { idx--; renderQuestion(); } };
+    $('btn-next').onclick = () => { idx++; renderQuestion(); };
+    $('btn-again').onclick = () => startQuiz(mode);
+    $('btn-done-wrong').onclick = () => startQuiz('wrong');
+
+    // Keyboard shortcuts for Solo Quiz (1-4 to pick MCQ, Enter for Next)
+    document.addEventListener('keydown', e => {
+      if ($('game-panel').classList.contains('hide')) return;
+      if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+      const q = queue[idx];
+      if (!q) return;
+      if (mode !== 'flash' && q.type !== 'fill' && !answered) {
+        const k = parseInt(e.key, 10);
+        if (k >= 1 && k <= shownOrder.length) {
+          handleMCQAnswer(shownOrder[k - 1]);
+        }
+      } else if (e.key === 'Enter' && !$('btn-next').disabled) {
+        idx++;
+        renderQuestion();
+      }
+    });
+
+    // Reset modal
+    $('btn-reset').onclick = () => $('reset-modal').classList.remove('hide');
+    function closeResetModal() { $('reset-modal').classList.add('hide'); }
+    function confirmReset() {
+      progress = {};
+      save();
+      closeResetModal();
+      $('game-panel').classList.add('hide');
+      $('done-panel').classList.add('hide');
+      renderSections();
+      if (!$('memorize-panel').classList.contains('hide')) renderMemorizePanel();
+      showToast('🗑 Đã xóa toàn bộ tiến độ ôn tập.');
+    }
+
+    // Export JSON
+    $('btn-export').onclick = () => {
+      const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'quiz_b1_tien_do.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      showToast('⬇ Đã tải xuống tệp tiến độ JSON.');
+    };
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSections();
+    });
+  </script>
+</body>
+</html>
